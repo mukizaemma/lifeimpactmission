@@ -111,7 +111,7 @@
                                                     </div>
                                                     <div class="col-lg-12 col-sm-12">
                                                         <div class="form-group">
-                                                            <label for="instagram_post_url">Instagram Post / Reel URLs for Impact Card &amp; Feed <small class="text-muted">(one URL per line — first shows on the card; all open in the on-page viewer. Use posts from your account.)</small></label>
+                                                            <label for="instagram_post_url">Instagram Post / Reel URLs for Impact Card &amp; Feed <small class="text-muted">(one URL per line — first embeds on the Impact card; View more opens the rest. Use posts from your account.)</small></label>
                                                             <textarea class="form-control" id="instagram_post_url" name="instagram_post_url" rows="4"
                                                                 placeholder="https://www.instagram.com/p/...&#10;https://www.instagram.com/reel/...&#10;https://www.instagram.com/p/...">{{ $data->instagram_post_url ?? '' }}</textarea>
                                                         </div>

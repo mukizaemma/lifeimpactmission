@@ -55,6 +55,8 @@
     $igType = data_get($instagramPost, 'media_type', 'post');
     $igIsReel = $igType === 'reel';
     $igImage = data_get($instagramPost, 'image');
+    $igEmbedUrl = data_get($instagramPost, 'embed_url');
+    $igPermalink = data_get($instagramPost, 'permalink', $instagramProfile);
     $igModalId = 'ilm-ig-feed-modal';
     $igFeedUrl = route('instagram.feed');
 @endphp
@@ -80,40 +82,73 @@
         </div>
 
         <div class="ilm-impact-spotlight__media wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".35s">
-            <button
-                type="button"
-                class="ilm-impact-spotlight__frame"
-                data-ilm-ig-open="{{ $igModalId }}"
-                data-ilm-ig-feed-url="{{ $igFeedUrl }}"
-                aria-haspopup="dialog"
-                aria-controls="{{ $igModalId }}"
-                aria-label="View Instagram posts from {{ $instagramHandle }}"
-            >
-                @if($igImage)
-                    <span class="ilm-impact-spotlight__thumb">
-                        <img
-                            src="{{ $igImage }}"
-                            alt="Latest Instagram {{ $igIsReel ? 'reel' : 'post' }} from Impact Life Mission"
-                            loading="lazy"
-                            decoding="async"
-                            fetchpriority="low"
-                        >
-                        @if($igIsReel)
-                            <span class="ilm-ig-play-overlay" aria-hidden="true">
-                                <span><i class="fas fa-play"></i></span>
-                            </span>
-                        @endif
-                    </span>
-                @else
-                    <span class="ilm-impact-spotlight__placeholder">
+            <div class="ilm-impact-spotlight__ig-card">
+                <div class="ilm-impact-spotlight__ig-bar">
+                    <p class="ilm-impact-spotlight__ig-handle">
                         <i class="fab fa-instagram" aria-hidden="true"></i>
-                        <p>Tap to view our latest Instagram posts</p>
-                    </span>
-                @endif
-                <span class="ilm-impact-spotlight__ig-badge" aria-hidden="true">
-                    <i class="fab fa-instagram"></i> View posts
-                </span>
-            </button>
+                        <span>{{ $instagramHandle }}</span>
+                    </p>
+                    <div class="ilm-impact-spotlight__ig-bar-actions">
+                        <a
+                            class="ilm-impact-spotlight__ig-profile"
+                            href="{{ $instagramProfile }}"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >Open Profile</a>
+                        <button
+                            type="button"
+                            class="ilm-impact-spotlight__ig-more"
+                            data-ilm-ig-open="{{ $igModalId }}"
+                            data-ilm-ig-feed-url="{{ $igFeedUrl }}"
+                            aria-haspopup="dialog"
+                            aria-controls="{{ $igModalId }}"
+                        >View more</button>
+                    </div>
+                </div>
+
+                <div class="ilm-impact-spotlight__frame{{ $igIsReel ? ' ilm-impact-spotlight__frame--reel' : '' }}">
+                    @if($igEmbedUrl)
+                        <iframe
+                            data-src="{{ $igEmbedUrl }}"
+                            class="ilm-impact-spotlight__embed"
+                            title="Latest Instagram {{ $igIsReel ? 'reel' : 'post' }} from Impact Life Mission"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen
+                        ></iframe>
+                    @elseif($igImage)
+                        <a
+                            href="{{ $igPermalink }}"
+                            class="ilm-impact-spotlight__thumb"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <img
+                                src="{{ $igImage }}"
+                                alt="Latest Instagram {{ $igIsReel ? 'reel' : 'post' }} from Impact Life Mission"
+                                loading="lazy"
+                                decoding="async"
+                                fetchpriority="low"
+                            >
+                            @if($igIsReel)
+                                <span class="ilm-ig-play-overlay" aria-hidden="true">
+                                    <span><i class="fas fa-play"></i></span>
+                                </span>
+                            @endif
+                        </a>
+                    @else
+                        <a
+                            href="{{ $instagramProfile }}"
+                            class="ilm-impact-spotlight__placeholder"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <i class="fab fa-instagram" aria-hidden="true"></i>
+                            <p>Follow us on Instagram for the latest from the field</p>
+                        </a>
+                    @endif
+                </div>
+            </div>
         </div>
     </div>
 </section>
@@ -157,6 +192,41 @@
 
 <script>
 (function () {
+    function hydrateCardEmbeds() {
+        var frames = document.querySelectorAll('.ilm-impact-spotlight__embed[data-src]');
+        if (!frames.length) return;
+
+        function activate(frame) {
+            var src = frame.getAttribute('data-src');
+            if (!src || frame.getAttribute('src')) return;
+            frame.src = src;
+            frame.removeAttribute('data-src');
+        }
+
+        if (!('IntersectionObserver' in window)) {
+            frames.forEach(activate);
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                activate(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { rootMargin: '240px 0px' });
+
+        frames.forEach(function (frame) {
+            observer.observe(frame);
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hydrateCardEmbeds);
+    } else {
+        hydrateCardEmbeds();
+    }
+
     if (window.__ilmIgFeedModalBound) return;
     window.__ilmIgFeedModalBound = true;
 
