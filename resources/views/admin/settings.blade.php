@@ -116,6 +116,13 @@
                                                                 placeholder="https://www.instagram.com/p/...&#10;https://www.instagram.com/reel/...&#10;https://www.instagram.com/p/...">{{ $data->instagram_post_url ?? '' }}</textarea>
                                                         </div>
                                                     </div>
+                                                    <div class="col-lg-12 col-sm-12 mt-3">
+                                                        <div class="form-group">
+                                                            <label for="testimony_reel_url">Testimonies link <small class="text-muted">(the reel of young mothers sharing their testimonies — the "Testimonies" menu link opens it in a new tab)</small></label>
+                                                            <input type="url" class="form-control" id="testimony_reel_url" name="testimony_reel_url"
+                                                                placeholder="https://www.instagram.com/reel/..." value="{{ $data->testimony_reel_url ?? '' }}">
+                                                        </div>
+                                                    </div>
                                                 </div>
 
 

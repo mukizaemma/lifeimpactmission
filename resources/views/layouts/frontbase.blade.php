@@ -133,13 +133,8 @@
                                             <li><a href="{{ route('mothers') }}" wire:navigate>Mothers</a></li>
                                         </ul>
                                     </li>
-                                    <li class="has-dropdown"><a href="{{ route('posts') }}" wire:navigate>Stories & Updates</a>
-                                        <ul class="submenu tp-submenu">
-                                            <li><a href="{{ route('testimonials') }}" wire:navigate>Testimonials</a></li>
-                                            <li><a href="{{ route('upcomingEvents') }}" wire:navigate>Events</a></li>
-                                            <li><a href="{{ route('posts') }}" wire:navigate>Recent Updates</a></li>
-                                        </ul>
-                                    </li>
+                                    <li><a href="{{ route('posts') }}" wire:navigate>Updates</a></li>
+                                    <li><a href="{{ \App\Models\Setting::testimonyUrl() }}" target="_blank" rel="noopener">Testimonies</a></li>
                                     <li class="has-dropdown"><a href="{{ route('gallery') }}" wire:navigate>Gallery</a>
                                         <ul class="submenu tp-submenu">
                                             <li><a href="{{ route('gallery') }}" wire:navigate>Images</a></li>
@@ -221,9 +216,8 @@
                         <div class="ilm-footer__nav-col">
                             <h4 class="ilm-footer__heading">Stories &amp; Media</h4>
                             <ul class="ilm-footer__links">
-                                <li><a href="{{ route('testimonials') }}" wire:navigate>Testimonials</a></li>
-                                <li><a href="{{ route('upcomingEvents') }}" wire:navigate>Events</a></li>
                                 <li><a href="{{ route('posts') }}" wire:navigate>Updates</a></li>
+                                <li><a href="{{ \App\Models\Setting::testimonyUrl() }}" target="_blank" rel="noopener">Testimonies</a></li>
                                 <li><a href="{{ route('gallery') }}" wire:navigate>Images</a></li>
                                 <li><a href="{{ route('videos') }}" wire:navigate>Videos</a></li>
                                 <li><a href="{{ route('contacts') }}" wire:navigate>Contact</a></li>

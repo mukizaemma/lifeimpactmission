@@ -443,6 +443,7 @@ class HomeController extends Controller
         $data->linkedin = $request->input('linkedin');
         $data->tiktok = $request->input('tiktok');
         $data->instagram_post_url = $request->input('instagram_post_url');
+        $data->testimony_reel_url = trim((string) $request->input('testimony_reel_url')) ?: null;
         $data->youtube = $request->input('youtube');
         $data->linktree = $request->input('linktree');
         $data->phone2 = $request->input('phone2');

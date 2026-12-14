@@ -135,7 +135,7 @@
                         <div class="ilm-impact-page-cta__actions">
                             <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
                             <a class="tp-btn ilm-btn-ghost" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
-                            <a class="tp-btn ilm-btn-ghost" href="{{ route('testimonials') }}" wire:navigate>Read Testimonials</a>
+                            <a class="tp-btn ilm-btn-ghost" href="{{ \App\Models\Setting::testimonyUrl() }}" target="_blank" rel="noopener">Watch Testimonies</a>
                             <a class="tp-btn ilm-btn-ghost" href="{{ $instagramProfile }}" target="_blank" rel="noopener noreferrer">
                                 <i class="fab fa-instagram" aria-hidden="true"></i> Follow on Instagram
                             </a>
