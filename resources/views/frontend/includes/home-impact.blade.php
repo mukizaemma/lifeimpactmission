@@ -64,11 +64,10 @@
 <section class="ilm-impact-spotlight" id="our-impact">
     <div class="ilm-impact-spotlight__inner">
         <div class="ilm-impact-spotlight__copy wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".2s">
-            <span class="ilm-impact-spotlight__eyebrow">Proven Outcomes</span>
-            <h2 class="ilm-impact-spotlight__title">Our Impact</h2>
+            <span class="ilm-impact-spotlight__eyebrow">{{ cms('home.impact.eyebrow') }}</span>
+            <h2 class="ilm-impact-spotlight__title">{{ cms('home.impact.title') }}</h2>
             <p class="ilm-impact-spotlight__text">
-                Partners help us turn faith into measurable change—restoring dignity for young mothers,
-                mentoring youth, and building communities that keep growing beyond a single gift.
+                {{ cms('home.impact.text') }}
             </p>
             <ul class="ilm-impact-spotlight__points">
                 @foreach($impactBullets as $bullet)
@@ -144,7 +143,7 @@
                             rel="noopener noreferrer"
                         >
                             <i class="fab fa-instagram" aria-hidden="true"></i>
-                            <p>Follow us on Instagram for the latest from the field</p>
+                            <p>{{ cms('home.impact.instagram_text') }}</p>
                         </a>
                     @endif
                 </div>

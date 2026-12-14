@@ -7,12 +7,6 @@
                                 <div class="card">
                                     <div class="card-header">
                                         <h2 class="btn btn-primary">About us</h2>
-                                        @if (session()->has('success'))
-                                            <div class="arlert alert-success">
-                                                <button class="close" type="button" data-dismiss="alert">X</button>
-                                                {{ session()->get('success') }}
-                                            </div>
-                                        @endif
                                     </div>
                                     <!-- ./card-header -->
                                     <div class="card-body">

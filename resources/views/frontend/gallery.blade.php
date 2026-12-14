@@ -4,8 +4,8 @@
     <section class="ilm-gallery-page">
         <div class="container">
             <div class="text-center mb-40">
-                <h2 class="ilm-section-title">Moments that matter</h2>
-                <p class="ilm-section-subtitle">Training rooms, school visits, packages delivered, and joy restored across our programs.</p>
+                <h2 class="ilm-section-title">{{ cms('media.gallery.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('media.gallery.subtitle') }}</p>
             </div>
 
             <div class="ilm-gallery-switch text-center mb-40">

@@ -4,8 +4,8 @@
     <section class="ilm-updates-page">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Latest from the field</h2>
-                <p class="ilm-section-subtitle">Stories, progress, and highlights from our programs across Rwanda.</p>
+                <h2 class="ilm-section-title">{{ cms('media.updates.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('media.updates.subtitle') }}</p>
             </div>
 
             @if(!empty($spotlight))

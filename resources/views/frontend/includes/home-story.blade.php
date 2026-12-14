@@ -18,8 +18,8 @@
                 </div>
                 <div class="col-lg-7">
                     <div class="ilm-story__body">
-                        <h2 class="ilm-section-title">Stories that restore hope</h2>
-                        <p class="ilm-section-subtitle">Real transformation from mothers and youth walking with us.</p>
+                        <h2 class="ilm-section-title">{{ cms('home.story.title') }}</h2>
+                        <p class="ilm-section-subtitle">{{ cms('home.story.subtitle') }}</p>
                         <blockquote class="ilm-story__quote">
                             “{{ Str::limit(strip_tags($story->testimony), 280, '...') }}”
                         </blockquote>

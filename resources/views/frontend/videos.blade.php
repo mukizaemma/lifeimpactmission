@@ -4,8 +4,8 @@
     <section class="ilm-videos-page">
         <div class="container">
             <div class="text-center mb-40">
-                <h2 class="ilm-section-title">Stories in motion</h2>
-                <p class="ilm-section-subtitle">Watch young mothers, youth, and communities walk toward dignity and hope.</p>
+                <h2 class="ilm-section-title">{{ cms('media.videos.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('media.videos.subtitle') }}</p>
             </div>
 
             <div class="ilm-gallery-switch text-center mb-50">

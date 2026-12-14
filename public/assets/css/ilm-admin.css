@@ -1,0 +1,207 @@
+/* Impact Life Mission — admin polish */
+
+.ilm-sidenav .sb-sidenav-menu-heading {
+  padding: 1.4rem 1rem 0.5rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: #d4a06a !important;
+}
+
+.ilm-sidenav .nav-link {
+  border-radius: 8px;
+  margin: 1px 10px;
+  padding: 0.55rem 0.75rem !important;
+}
+
+.ilm-sidenav .nav-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.ilm-sidenav .nav-link.active {
+  background: #b87030;
+  color: #fff !important;
+}
+
+.ilm-sidenav .nav-link.active .sb-nav-link-icon {
+  color: #fff !important;
+}
+
+.ilm-admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.ilm-admin-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ilm-admin-lead {
+  margin: 4px 0 0;
+  color: #6c757d;
+}
+
+/* Gallery grid */
+.ilm-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.ilm-gallery-tile {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.ilm-gallery-tile:hover {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+.ilm-gallery-tile[hidden] {
+  display: none;
+}
+
+.ilm-gallery-tile.is-ghost {
+  opacity: 0.35;
+  outline: 2px dashed #b87030;
+}
+
+.ilm-gallery-tile.is-chosen {
+  transform: scale(1.02);
+}
+
+.ilm-gallery-tile__media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #f1f3f5;
+  cursor: grab;
+}
+
+.ilm-gallery-tile__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.ilm-gallery-tile__handle {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 12px;
+}
+
+.ilm-gallery-tile__badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.ilm-gallery-tile__body {
+  padding: 10px 12px 4px;
+  min-width: 0;
+}
+
+.ilm-gallery-tile__actions {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px 12px;
+}
+
+.ilm-gallery-tile__actions .btn:first-child {
+  flex: 1;
+}
+
+.ilm-gallery-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Website content editor */
+.ilm-content-tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  border-bottom: 0;
+  gap: 4px;
+}
+
+.ilm-content-tabs .nav-link {
+  white-space: nowrap;
+  border-radius: 999px !important;
+  border: 1px solid #dee2e6 !important;
+  color: #495057;
+}
+
+.ilm-content-tabs .nav-link.active {
+  background: #b87030 !important;
+  border-color: #b87030 !important;
+  color: #fff !important;
+}
+
+.ilm-content-field {
+  padding: 14px 0;
+  border-bottom: 1px solid #f1f3f5;
+}
+
+.ilm-content-field:last-child {
+  border-bottom: 0;
+}
+
+.ilm-content-field .form-label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ilm-content-field__key {
+  font-size: 11px;
+  color: #adb5bd;
+}
+
+.ilm-content-image {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ilm-content-image img {
+  width: 160px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f1f3f5;
+}
+
+.ilm-content-save {
+  position: sticky;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 12px 0;
+  border-top: 1px solid #e9ecef;
+  z-index: 5;
+}
+
+/* SweetAlert should sit above Bootstrap modals */
+.swal2-container {
+  z-index: 20000 !important;
+}

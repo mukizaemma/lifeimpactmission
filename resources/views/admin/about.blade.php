@@ -7,12 +7,6 @@
                             <div class="card">
                                 <div class="card-header">
                                     <h2 class="btn btn-primary">About us</h2>
-                                    @if(session()->has('success'))
-                                        <div class="alert alert-success mt-2">{{ session()->get('success') }}</div>
-                                    @endif
-                                    @if(session()->has('error'))
-                                        <div class="alert alert-danger mt-2">{{ session()->get('error') }}</div>
-                                    @endif
                                     @if($errors->any())
                                         <div class="alert alert-danger mt-2">
                                             <ul class="mb-0">

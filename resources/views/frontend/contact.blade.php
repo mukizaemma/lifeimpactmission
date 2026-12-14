@@ -10,14 +10,14 @@
             @endif
 
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Reach out anytime</h2>
-                <p class="ilm-section-subtitle">Whether you want to partner, volunteer, or pray with us—we would love to hear from you.</p>
+                <h2 class="ilm-section-title">{{ cms('contact.intro.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('contact.intro.subtitle') }}</p>
             </div>
             <div class="row g-4">
                 <div class="col-md-4">
                     <article class="ilm-contact-card">
                         <div class="ilm-contact-card__icon"><i class="flaticon-phone"></i></div>
-                        <h3>Call us</h3>
+                        <h3>{{ cms('contact.call') }}</h3>
                         <p>
                             <a href="tel:{{ $contact->phone ?? '' }}">{{ $contact->phone ?? '—' }}</a>
                             @if(!empty($contact->phone1))
@@ -29,14 +29,14 @@
                 <div class="col-md-4">
                     <article class="ilm-contact-card">
                         <div class="ilm-contact-card__icon"><i class="flaticon-email"></i></div>
-                        <h3>Email us</h3>
+                        <h3>{{ cms('contact.email') }}</h3>
                         <p><a href="mailto:{{ $contact->email ?? '' }}">{{ $contact->email ?? '—' }}</a></p>
                     </article>
                 </div>
                 <div class="col-md-4">
                     <article class="ilm-contact-card">
                         <div class="ilm-contact-card__icon"><i class="flaticon-location"></i></div>
-                        <h3>Visit us</h3>
+                        <h3>{{ cms('contact.visit') }}</h3>
                         <p>{{ $contact->address ?? 'Rwanda' }}</p>
                     </article>
                 </div>
@@ -48,10 +48,10 @@
         <div class="container">
             <div class="row g-5 align-items-start">
                 <div class="col-lg-5 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".2s">
-                    <h2 class="ilm-section-title">Send a message</h2>
-                    <p class="ilm-section-subtitle">Tell us how you’d like to walk with young mothers and youth across Rwanda.</p>
+                    <h2 class="ilm-section-title">{{ cms('contact.form.title') }}</h2>
+                    <p class="ilm-section-subtitle">{{ cms('contact.form.subtitle') }}</p>
                     <div class="ilm-contact-aside">
-                        <p>Prefer a faster path? Explore ways to give, volunteer, or partner.</p>
+                        <p>{{ cms('contact.form.aside') }}</p>
                         <a class="tp-btn ilm-btn-orange ilm-btn-sm" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
                     </div>
                     <div class="tp-contact-form__social-box mt-30">
@@ -96,10 +96,10 @@
 
     <section class="ilm-mother-cta-band">
         <div class="container text-center">
-            <h2 class="ilm-section-title text-white mb-15">Ready to walk with us?</h2>
-            <p class="ilm-section-subtitle text-white mb-30" style="opacity:.85">Your support helps young mothers rebuild with skills, health, and hope.</p>
+            <h2 class="ilm-section-title text-white mb-15">{{ cms('contact.cta.title') }}</h2>
+            <p class="ilm-section-subtitle text-white mb-30" style="opacity:.85">{{ cms('contact.cta.subtitle') }}</p>
             <div class="ilm-mother-cta-band__actions">
-                <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
+                <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate Now</a>
                 <a class="tp-btn ilm-btn-outline-light" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
             </div>
         </div>

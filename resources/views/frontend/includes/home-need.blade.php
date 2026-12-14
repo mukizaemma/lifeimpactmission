@@ -29,8 +29,8 @@
 
             <div class="col-lg-6 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".3s">
                 <div class="ilm-about-home__content">
-                    <h2 class="ilm-section-title">About our mission</h2>
-                    <p class="ilm-section-subtitle">Faith, mentorship, and practical empowerment for young mothers and vulnerable youth in Rwanda.</p>
+                    <h2 class="ilm-section-title">{{ cms('home.about.title') }}</h2>
+                    <p class="ilm-section-subtitle">{{ cms('home.about.subtitle') }}</p>
                     <p class="ilm-about-home__lead">{{ $aboutCopy }}</p>
 
                     <div class="ilm-about-home__vm">

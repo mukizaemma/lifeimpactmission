@@ -15,9 +15,6 @@
                     @endif
                 </div>
 
-                @if (session()->has('success'))
-                    <div class="alert alert-success">{{ session('success') }}</div>
-                @endif
 
                 <div class="card mb-4">
                     <div class="card-header">

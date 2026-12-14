@@ -5,12 +5,6 @@
                     <li class="breadcrumb-item active">Videos Gallery</li>
                 </ol>
 
-                @if (session()->has('success'))
-                    <div class="alert alert-success">{{ session()->get('success') }}</div>
-                @endif
-                @if (session()->has('error'))
-                    <div class="alert alert-danger">{{ session()->get('error') }}</div>
-                @endif
 
                 <div class="card mb-4">
                     <div class="card-header d-flex justify-content-between align-items-center">

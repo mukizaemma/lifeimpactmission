@@ -139,3 +139,23 @@ if (! function_exists('ilm_youtube_embed_url')) {
         return null;
     }
 }
+
+if (! function_exists('cms')) {
+    /**
+     * An editable website text (Admin → Texts & Images). Defaults live in config/site_content.php.
+     */
+    function cms(string $key, ?string $fallback = null): string
+    {
+        return \App\Models\SiteContent::text($key, $fallback);
+    }
+}
+
+if (! function_exists('cms_image')) {
+    /**
+     * An editable website image URL, or $fallback when none has been uploaded.
+     */
+    function cms_image(string $key, ?string $fallback = null): ?string
+    {
+        return \App\Models\SiteContent::imageUrl($key, $fallback);
+    }
+}

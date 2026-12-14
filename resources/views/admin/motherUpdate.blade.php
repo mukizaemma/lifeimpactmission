@@ -6,9 +6,6 @@
                         <a href="{{ route('mothersAdmin') }}" class="btn btn-primary" wire:navigate>Back</a>
                     </div>
                     <div class="card-body">
-                        @if (session()->has('error'))
-                            <div class="alert alert-danger">{{ session()->get('error') }}</div>
-                        @endif
 
                         <form action="{{ route('updateMother', $data->id) }}" method="POST" enctype="multipart/form-data">
                             @csrf

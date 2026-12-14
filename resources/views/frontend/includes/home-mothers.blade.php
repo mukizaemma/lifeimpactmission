@@ -1,8 +1,8 @@
 <section class="ilm-home-mothers" id="mothers">
     <div class="container">
         <div class="text-center mb-50">
-            <h2 class="ilm-section-title">Meet our mothers</h2>
-            <p class="ilm-section-subtitle">Inspiring young mothers whose journeys show how skills, support, and dignity restore hope.</p>
+            <h2 class="ilm-section-title">{{ cms('home.mothers.title') }}</h2>
+            <p class="ilm-section-subtitle">{{ cms('home.mothers.subtitle') }}</p>
         </div>
 
         @if(isset($mothers) && $mothers->isNotEmpty())

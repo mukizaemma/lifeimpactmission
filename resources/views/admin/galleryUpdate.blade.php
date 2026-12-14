@@ -1,108 +1,46 @@
 <div class="ilm-admin-page">
 <main>
-            <div class="container-fluid px-4">
-                {{-- <h1 class="mt-4">Dashboard</h1> --}}
-                <ol class="breadcrumb mb-4">
-
-                </ol>
-                <div class="row">
-                    @if(session()->has('success'))
-                    <div class="arlert alert-success">
-                        <button class="close" type="button" data-dismiss="alert">X</button>
-                        {{ session()->get('success') }}
-                    </div>
-                    @endif
-
-                    @if(session()->has('warning'))
-                    <div class="arlert alert-warning">
-                        <button class="close" type="button" data-dismiss="alert">X</button>
-                        {{ session()->get('warning') }}
-                    </div>
-                    @endif
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header">
-                        <a href="{{route('images')}}" class="btn btn-primary" wire:navigate>Back</a>
-                    </div>
-                    <div class="card-body">
-                        <form class="form" action="{{ route('updateGallery', $data->id) }}" method="POST"
-                        enctype="multipart/form-data">
-                        @csrf
-                        <div class="form-body">
-                            <div class="row mb-4">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        <label for="projectinput1">Branch</label>
-                                        <select class="form-control select2" name="branch_id"
-                                            style="...">
-                                            @foreach ($branches as $rs)
-                                                {{-- <option value="{{$data->id}}">{{$data->branch->name}}</option> --}}
-                                                <option value="{{ $rs->id }}">{{$rs->name}}</option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="col-md-8">
-                                    <div class="form-group">
-                                        <label for="projectinput1">Display on which page?</label>
-                                        <select name="display" id="">
-                                            <option value="{{$data->display}}">{{$data->display}}</option>
-                                            <option value="Home">Home Page</option>
-                                            <option value="Gallery">Gallery Page</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            <div class="row">
-
-                                <div class="col-lg-4 col-sm-12">
-                                        <label>Featured Image</label>
-                                        <label id="projectinput7" class="file center-block">
-                                            <img src="{{ilm_image_url('images/gallery', $data->image)}}" alt="" width="120px">
-                                        </label>
-                                </div>
-                                <div class="col-lg-4 col-sm-12">
-                                        <label>Select File</label>
-                                        <label id="projectinput7" class="file center-block">
-                                            <input type="file" id="image" name="image">
-                                            <span class="file-custom"></span>
-                                        </label>
-                                </div>
-
-                            </div>
-
-                                <div class="col-lg-4 col-sm-12">
-                                    <select name="program_id" id="">
-                                        <option value="" disabled selected>{{ $campain->program->title ?? '' }}</option>
-                                        @foreach ($programs as $program)
-                                            <option value="{{ $program->id }}">{{ $program->title }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="col-lg-6 col-sm-12">
-                                        <label for="projectinput8">Image Caption </label>
-                                        <input type="text" class="form-control"
-                                        value="{{$data->caption}}" name="caption">
-                                </div>
-
-                        </div>
-
-                        <div class="form-actions mt-5">
-                            <button type="submit" class="btn btn-primary text-black">
-                                <i class="fa fa-save"></i> Add New Image
-                            </button>
-
-                        </div>
-                    </form>
-                    </div>
-                </div>
-
-
+    <div class="container-fluid px-4">
+        <div class="ilm-admin-head">
+            <div>
+                <h1 class="ilm-admin-title">Edit Gallery Image</h1>
+                <p class="ilm-admin-lead">Change the photo, its program or its caption.</p>
             </div>
-        </main>
+            <a href="{{ route('images') }}" class="btn btn-light" wire:navigate><i class="fa fa-arrow-left"></i> Back to gallery</a>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <form action="{{ route('updateGallery', $data->id) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <img src="{{ $data->imageUrl() }}" alt="" class="img-fluid rounded shadow-sm">
+                        </div>
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label for="image" class="form-label">Replace photo <small class="text-muted">(optional)</small></label>
+                                <input type="file" id="image" name="image" class="form-control" accept="image/*">
+                            </div>
+                            <div class="mb-3">
+                                <label for="program_id" class="form-label">Program</label>
+                                <select name="program_id" id="program_id" class="form-select">
+                                    <option value="">— None —</option>
+                                    @foreach ($programs as $program)
+                                        <option value="{{ $program->id }}" @selected($data->program_id == $program->id)>{{ $program->title }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="caption" class="form-label">Caption</label>
+                                <input type="text" id="caption" class="form-control" name="caption" maxlength="255" value="{{ $data->caption }}">
+                            </div>
+                            <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save changes</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
 </div>

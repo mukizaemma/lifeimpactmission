@@ -20,11 +20,16 @@ class Contact extends Component
 
     public function sendMessage(): void
     {
-        $validated = $this->validate([
-            'names' => 'required|max:255',
-            'email' => ['required', 'max:255', new ValidPublicEmail()],
-            'message' => 'required',
-        ]);
+        try {
+            $validated = $this->validate([
+                'names' => 'required|max:255',
+                'email' => ['required', 'max:255', new ValidPublicEmail()],
+                'message' => 'required',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->dispatch('ilm-alert', type: 'error', title: 'Please check the form', message: collect($e->errors())->flatten()->implode(' '));
+            throw $e;
+        }
 
         Message::firstOrCreate([
             'names' => $validated['names'],
@@ -33,7 +38,8 @@ class Contact extends Component
         ]);
 
         $this->reset(['names', 'email', 'message']);
-        $this->successMessage = 'Your Message has been well submitted. We will get back to you soon';
+        $this->successMessage = '';
+        $this->dispatch('ilm-alert', type: 'success', title: 'Message sent!', message: 'Thank you for reaching out. We will get back to you soon.');
     }
 
     public function render()

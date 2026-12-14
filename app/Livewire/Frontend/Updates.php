@@ -16,9 +16,12 @@ class Updates extends Component
 
     public function render()
     {
+        $news = News::latest()->paginate(20);
+
         return view('frontend.blogs', [
-            'news' => News::latest()->paginate(20),
-            'spotlight' => $this->getPage() === 1 ? News::spotlight() : null,
+            'news' => $news,
+            // Works on every Livewire version (getPage() is missing on older ones).
+            'spotlight' => $news->onFirstPage() ? News::spotlight() : null,
             'programs' => Program::latest()->get(),
             'about' => Background::first(),
         ]);

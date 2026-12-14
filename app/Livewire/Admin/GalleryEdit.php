@@ -19,6 +19,7 @@ class GalleryEdit extends AdminComponent
     {
         return $this->adminView('admin.galleryUpdate', [
             'data' => Image::findOrFail($this->recordId),
+            'programs' => \App\Models\Program::forGallery()->get(),
         ]);
     }
 }

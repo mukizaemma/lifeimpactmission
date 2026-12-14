@@ -4,8 +4,8 @@
     <section class="ilm-team-section">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Leadership team</h2>
-                <p class="ilm-section-subtitle">Servants and mentors guiding the mission day to day.</p>
+                <h2 class="ilm-section-title">{{ cms('media.team.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('media.team.subtitle') }}</p>
             </div>
 
             <div class="row g-4">
@@ -31,8 +31,8 @@
     <section class="ilm-team-section grey-bg">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Our advisors</h2>
-                <p class="ilm-section-subtitle">Wise counsel helping us stay faithful and effective.</p>
+                <h2 class="ilm-section-title">{{ cms('media.advisors.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('media.advisors.subtitle') }}</p>
             </div>
             <div class="row justify-content-center">
                 @foreach ($advisors as $adv)

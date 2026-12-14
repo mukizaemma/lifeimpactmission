@@ -18,11 +18,16 @@ class GetInvolved extends Component
 
     public function submitVolunteer(): void
     {
-        $validated = $this->validate([
-            'names' => 'required|max:255',
-            'email' => ['required', 'max:255', new ValidPublicEmail()],
-            'message' => 'required',
-        ]);
+        try {
+            $validated = $this->validate([
+                'names' => 'required|max:255',
+                'email' => ['required', 'max:255', new ValidPublicEmail()],
+                'message' => 'required',
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->dispatch('ilm-alert', type: 'error', title: 'Please check the form', message: collect($e->errors())->flatten()->implode(' '));
+            throw $e;
+        }
 
         $body = str_starts_with($validated['message'], '[Volunteer]')
             ? $validated['message']
@@ -35,7 +40,8 @@ class GetInvolved extends Component
         ]);
 
         $this->reset(['names', 'email', 'message']);
-        $this->successMessage = 'Thanks for offering to volunteer. We will get back to you soon.';
+        $this->successMessage = '';
+        $this->dispatch('ilm-alert', type: 'success', title: 'Thank you!', message: 'Thanks for offering to volunteer. We will get back to you soon.');
     }
 
     public function render()

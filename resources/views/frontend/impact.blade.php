@@ -5,20 +5,20 @@
         $instagramProfile = $setting->instagram ?? 'https://www.instagram.com/';
         $impactStories = [
             [
-                'title' => 'Young Mothers Empowered',
-                'text' => 'Vocational training, shelter support, food packages, and counseling help young mothers rebuild dignity and provide for their children.',
+                'title' => cms('impact.stories.1.title'),
+                'text' => cms('impact.stories.1.text'),
             ],
             [
-                'title' => 'Youth Mentored in Schools',
-                'text' => 'School outreaches bring faith-based guidance and mentorship that help students value their lives and pursue purposeful futures.',
+                'title' => cms('impact.stories.2.title'),
+                'text' => cms('impact.stories.2.text'),
             ],
             [
-                'title' => 'Leaders Multiplying Hope',
-                'text' => 'Leadership development equips emerging voices to carry care beyond one classroom, one village, or one donation cycle.',
+                'title' => cms('impact.stories.3.title'),
+                'text' => cms('impact.stories.3.text'),
             ],
             [
-                'title' => 'Partners Walking With Us',
-                'text' => 'Churches, organizations, and friends invest in transparent pathways—where generosity becomes lasting community transformation.',
+                'title' => cms('impact.stories.4.title'),
+                'text' => cms('impact.stories.4.text'),
             ],
         ];
     @endphp
@@ -27,11 +27,10 @@
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8 text-center">
-                    <span class="ilm-badge">Our Impact</span>
-                    <h2 class="ilm-section-title">Lives restored. Communities strengthened.</h2>
+                    <span class="ilm-badge">{{ cms('impact.intro.eyebrow') }}</span>
+                    <h2 class="ilm-section-title">{{ cms('impact.intro.title') }}</h2>
                     <p class="ilm-section-subtitle">
-                        Every partnership fuels practical care for young mothers and youth across Rwanda—
-                        skills learned, homes stabilized, and hope that keeps growing.
+                        {{ cms('impact.intro.subtitle') }}
                     </p>
                 </div>
             </div>
@@ -59,8 +58,8 @@
         <div class="container">
             <div class="row mb-40">
                 <div class="col-xl-12 text-center">
-                    <h2 class="ilm-section-title text-white">Impact at a glance</h2>
-                    <p class="ilm-section-subtitle ilm-section-subtitle--light">Snapshots of the fruit your partnership makes possible.</p>
+                    <h2 class="ilm-section-title text-white">{{ cms('impact.glance.title') }}</h2>
+                    <p class="ilm-section-subtitle ilm-section-subtitle--light">{{ cms('impact.glance.subtitle') }}</p>
                 </div>
             </div>
             <div class="row justify-content-center">
@@ -80,8 +79,8 @@
     <section class="ilm-impact-page-gallery">
         <div class="container">
             <div class="text-center mb-40">
-                <h2 class="ilm-section-title">Impact in the field</h2>
-                <p class="ilm-section-subtitle">Training rooms, outreaches, packages delivered, and joy restored across our programs.</p>
+                <h2 class="ilm-section-title">{{ cms('impact.field.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('impact.field.subtitle') }}</p>
             </div>
             <div class="row g-4">
                 @forelse($gallery as $image)
@@ -124,16 +123,15 @@
             <div class="ilm-impact-page-cta__inner">
                 <div class="row align-items-center g-4">
                     <div class="col-lg-7">
-                        <span class="ilm-eyebrow ilm-eyebrow--light">Partner With Purpose</span>
-                        <h2 class="ilm-impact-page-cta__title">Help the next story of hope take root</h2>
+                        <span class="ilm-eyebrow ilm-eyebrow--light">{{ cms('impact.cta.eyebrow') }}</span>
+                        <h2 class="ilm-impact-page-cta__title">{{ cms('impact.cta.title') }}</h2>
                         <p class="ilm-impact-page-cta__text">
-                            Whether you give, volunteer, or walk with us as an organization,
-                            your partnership fuels dignity for young mothers and youth.
+                            {{ cms('impact.cta.text') }}
                         </p>
                     </div>
                     <div class="col-lg-5">
                         <div class="ilm-impact-page-cta__actions">
-                            <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
+                            <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate Now</a>
                             <a class="tp-btn ilm-btn-ghost" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
                             <a class="tp-btn ilm-btn-ghost" href="{{ \App\Models\Setting::testimonyUrl() }}" target="_blank" rel="noopener">Watch Testimonies</a>
                             <a class="tp-btn ilm-btn-ghost" href="{{ $instagramProfile }}" target="_blank" rel="noopener noreferrer">
@@ -150,8 +148,8 @@
     <section class="ilm-partner-strip grey-bg">
         <div class="container">
             <div class="text-center mb-40">
-                <h2 class="ilm-section-title">Trusted partners</h2>
-                <p class="ilm-section-subtitle">Friends who walk with us in transforming communities.</p>
+                <h2 class="ilm-section-title">{{ cms('impact.partners.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('impact.partners.subtitle') }}</p>
             </div>
             <div class="row">
                 <div class="col-12">

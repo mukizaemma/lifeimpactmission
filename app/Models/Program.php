@@ -21,6 +21,15 @@ class Program extends Model
     }
 
     public function images(){
-        return $this->hasMany(Image::class);
+        return $this->hasMany(Image::class)->ordered();
+    }
+
+    /**
+     * Programs shown as gallery filters / upload choices.
+     * Leadership is no longer a separate gallery category.
+     */
+    public function scopeForGallery($query)
+    {
+        return $query->where('title', 'not like', '%leadership%')->oldest();
     }
 }

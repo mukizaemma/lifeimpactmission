@@ -8,8 +8,8 @@
     <section class="ilm-mothers-page">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Our mothers</h2>
-                <p class="ilm-section-subtitle">Each story reflects restored confidence, practical skills, and a future rebuilt with dignity.</p>
+                <h2 class="ilm-section-title">{{ cms('programs.mothers.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('programs.mothers.subtitle') }}</p>
             </div>
 
             <div class="row g-4">
@@ -43,30 +43,30 @@
     <section class="ilm-mothers-support">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Ways to support our mothers</h2>
-                <p class="ilm-section-subtitle">Practical care that helps young mothers rebuild homes, health, skills, and hope.</p>
+                <h2 class="ilm-section-title">{{ cms('programs.mothers_support.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('programs.mothers_support.subtitle') }}</p>
             </div>
 
             <div class="ilm-mothers-support__grid">
                 <article class="ilm-mother-tile ilm-mother-tile--peach">
                     <div class="ilm-mother-tile__icon" aria-hidden="true"><i class="flaticon-open-book"></i></div>
-                    <h3 class="ilm-mother-tile__title">Vocational Training</h3>
-                    <p class="ilm-mother-tile__text">Tailoring, baking, and small business skills that open doors to independence.</p>
+                    <h3 class="ilm-mother-tile__title">{{ cms('programs.mothers_support.1.title') }}</h3>
+                    <p class="ilm-mother-tile__text">{{ cms('programs.mothers_support.1.text') }}</p>
                 </article>
                 <article class="ilm-mother-tile ilm-mother-tile--clay">
                     <div class="ilm-mother-tile__icon" aria-hidden="true"><i class="flaticon-home"></i></div>
-                    <h3 class="ilm-mother-tile__title">Home Shelter & Food</h3>
-                    <p class="ilm-mother-tile__text">Stable shelter and food packages while mothers rebuild their lives.</p>
+                    <h3 class="ilm-mother-tile__title">{{ cms('programs.mothers_support.2.title') }}</h3>
+                    <p class="ilm-mother-tile__text">{{ cms('programs.mothers_support.2.text') }}</p>
                 </article>
                 <article class="ilm-mother-tile ilm-mother-tile--sage">
                     <div class="ilm-mother-tile__icon" aria-hidden="true"><i class="flaticon-stethoscope"></i></div>
-                    <h3 class="ilm-mother-tile__title">Health Insurance</h3>
-                    <p class="ilm-mother-tile__text">Protection for mother and child so health needs do not erase progress.</p>
+                    <h3 class="ilm-mother-tile__title">{{ cms('programs.mothers_support.3.title') }}</h3>
+                    <p class="ilm-mother-tile__text">{{ cms('programs.mothers_support.3.text') }}</p>
                 </article>
                 <article class="ilm-mother-tile ilm-mother-tile--sand">
                     <div class="ilm-mother-tile__icon" aria-hidden="true"><i class="flaticon-drops"></i></div>
-                    <h3 class="ilm-mother-tile__title">Hygiene & Sanitation</h3>
-                    <p class="ilm-mother-tile__text">Essential materials that safeguard health and affirm dignity.</p>
+                    <h3 class="ilm-mother-tile__title">{{ cms('programs.mothers_support.4.title') }}</h3>
+                    <p class="ilm-mother-tile__text">{{ cms('programs.mothers_support.4.text') }}</p>
                 </article>
             </div>
 

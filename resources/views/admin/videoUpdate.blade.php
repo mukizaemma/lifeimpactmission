@@ -6,9 +6,6 @@
                     <li class="breadcrumb-item active">Edit</li>
                 </ol>
 
-                @if (session()->has('error'))
-                    <div class="alert alert-danger">{{ session()->get('error') }}</div>
-                @endif
 
                 <div class="card mb-4">
                     <div class="card-header">Edit Video</div>

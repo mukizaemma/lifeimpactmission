@@ -41,7 +41,7 @@
                             <li>Hygiene and sanitation materials</li>
                             <li>Counseling, mentorship, and faith-centered guidance</li>
                         </ul>
-                        <a class="tp-btn theme-1-bg" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Support This Work</a>
+                        <a class="tp-btn theme-1-bg" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Support This Work</a>
                     </div>
                 @endif
 
@@ -87,7 +87,7 @@
 
                     <div class="ilm-activity-sidebar__cta">
                         <p>Partner with us to empower young mothers and youth across Rwanda.</p>
-                        <a class="tp-btn" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate</a>
+                        <a class="tp-btn" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate</a>
                     </div>
                 </div>
             </aside>

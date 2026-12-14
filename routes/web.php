@@ -95,6 +95,9 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     Route::get('/setting', \App\Livewire\Admin\Settings::class)->name('settings');
     Route::post('/saveSetting/{id}', [App\Http\Controllers\HomeController::class, 'saveSetting'])->name('saveSetting');
 
+    Route::get('/website-content', \App\Livewire\Admin\SiteContent::class)->name('siteContent');
+    Route::post('/website-content/{group}', [App\Http\Controllers\SiteContentController::class, 'update'])->name('updateSiteContent');
+
     Route::get('/page-headers', \App\Livewire\Admin\PageHeaders::class)->name('pageHeaders');
     Route::post('/page-headers', [App\Http\Controllers\PageHeaderController::class, 'update'])->name('updatePageHeaders');
 
@@ -129,6 +132,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     Route::get('/editGallery/{id}', \App\Livewire\Admin\GalleryEdit::class)->name('editGallery');
     Route::post('/updateGallery/{id}', [App\Http\Controllers\GalleryController::class, 'update'])->name('updateGallery');
     Route::get('/destroyGallery/{id}', [App\Http\Controllers\GalleryController::class, 'destroy'])->name('destroyGallery');
+    Route::post('/images/reorder', [App\Http\Controllers\GalleryController::class, 'reorder'])->name('reorderGallery');
+    Route::post('/images/remove-duplicates', [App\Http\Controllers\GalleryController::class, 'removeDuplicates'])->name('removeGalleryDuplicates');
 
     // Slides
     Route::get('/slides', \App\Livewire\Admin\Slides::class)->name('slides');

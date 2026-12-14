@@ -30,10 +30,14 @@
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/ilm-home.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/ilm-refresh.css') }}?v={{ @filemtime(public_path('assets/css/ilm-refresh.css')) }}">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{ asset('assets/js/ilm-alerts.js') }}?v={{ @filemtime(public_path('assets/js/ilm-alerts.js')) }}"></script>
+    <script src="{{ asset('assets/js/ilm-lightbox.js') }}?v={{ @filemtime(public_path('assets/js/ilm-lightbox.js')) }}"></script>
     @livewireStyles
 </head>
 
 <body>
+    @include('partials.flash')
 
 <!-- back-to-top-start  -->
     <button class="scroll-top scroll-to-target" data-target="html">
@@ -57,7 +61,7 @@
             </div>
             <div class="tp-main-menu-mobile d-xl-none"></div>
             <div class="ilm-offcanvas-cta d-xl-none">
-                <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
+                <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate Now</a>
                 <a class="tp-btn ilm-btn-ghost" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
             </div>
             {{-- <div class="tpoffcanvas__contact-info">
@@ -157,11 +161,11 @@
                                     </li>                                     --}}
                                     <li>
                                         <div class="tp-header-3__btn d-none d-md-block">
-                                            <a class="tp-btn" href="https://secure.qgiv.com/for/impactlifemission" target="_blank">Donate Now</a>
+                                            <a class="tp-btn" href="{{ cms('site.donate_url') }}" target="_blank">Donate Now</a>
                                         </div>
                                     </li>  
                                     <li class="d-md-none">
-                                        <a class="ilm-header-donate-mobile" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate</a>
+                                        <a class="ilm-header-donate-mobile" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate</a>
                                     </li>
                                     <li>
                                         <div class="tp-header-3__bar d-xl-none">
@@ -192,10 +196,10 @@
                             <img src="{{ ilm_image_url('images', $setting->logo ?? '') }}" alt="Impact Life Mission" height="96" width="auto">
                         </a>
                         <p class="ilm-footer__tagline">
-                            Empowering young mothers and youth to live with dignity, purpose, and hope.
+                            {{ cms('site.footer_tagline') }}
                         </p>
                         <div class="ilm-footer__actions">
-                            <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
+                            <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate Now</a>
                             <a class="tp-btn ilm-btn-ghost ilm-footer__ghost" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
                         </div>
                         @include('frontend.includes.social-links')

@@ -47,8 +47,8 @@
 <section class="ilm-key-programs" id="programs">
     <div class="container">
         <div class="text-center mb-50">
-            <h2 class="ilm-section-title">Key Programs</h2>
-            <p class="ilm-section-subtitle">Pathways of hope—reaching students, empowering young mothers, and raising community leaders.</p>
+            <h2 class="ilm-section-title">{{ cms('home.programs.title') }}</h2>
+            <p class="ilm-section-subtitle">{{ cms('home.programs.subtitle') }}</p>
         </div>
 
         <div class="row g-4">

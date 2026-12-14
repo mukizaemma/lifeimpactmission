@@ -6,13 +6,6 @@
                     <li class="breadcrumb-item active">Upcoming Events</li>
                 </ol>
                 <div class="row">
-                    @if(session()->has('success'))
-                    <div class="arlert alert-success">
-                        <button class="close" type="button" data-dismiss="alert">X</button>
-                        {{ session()->get('success') }}
-                    </div>
-
-                    @endif
                 </div>
 
                 <div class="card mb-4">

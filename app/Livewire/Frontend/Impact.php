@@ -19,7 +19,7 @@ class Impact extends Component
             $impacts = ImpactModel::latest()->get();
         }
 
-        $gallery = Image::latest()->take(9)->get();
+        $gallery = Image::ordered()->take(9)->get();
         if ($gallery->isEmpty()) {
             $gallery = Gallery::latest()->take(9)->get();
         }

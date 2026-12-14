@@ -19,9 +19,14 @@
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.3/font/bootstrap-icons.css">
         <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.css" rel="stylesheet">
         <link href="{{ asset('assets/css/ilm-admin-upload.css') }}" rel="stylesheet">
+        <link href="{{ asset('assets/css/ilm-admin.css') }}?v={{ @filemtime(public_path('assets/css/ilm-admin.css')) }}" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+        <script src="{{ asset('assets/js/ilm-alerts.js') }}?v={{ @filemtime(public_path('assets/js/ilm-alerts.js')) }}"></script>
         @livewireStyles
     </head>
     <body class="sb-nav-fixed">
+        @include('partials.flash')
         <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
             <a class="navbar-brand ps-3" href="{{ url('/redirects') }}" wire:navigate>Impact Life Mission</a>
             <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" type="button">

@@ -4,29 +4,29 @@
         [
             'tone' => 'peach',
             'icon' => 'flaticon-open-book',
-            'title' => 'Vocational Training',
-            'text' => 'Help her learn practical skills for lasting independence.',
+            'title' => cms('programs.mother_support.1.title'),
+            'text' => cms('programs.mother_support.1.text'),
             'cta' => 'Support Skills',
         ],
         [
             'tone' => 'clay',
             'icon' => 'flaticon-home',
-            'title' => 'Safe Housing',
-            'text' => 'Provide shelter stability while she rebuilds her home.',
+            'title' => cms('programs.mother_support.2.title'),
+            'text' => cms('programs.mother_support.2.text'),
             'cta' => 'Support Housing',
         ],
         [
             'tone' => 'sage',
             'icon' => 'flaticon-stethoscope',
-            'title' => 'Health Insurance',
-            'text' => 'Protect her health and her child’s future.',
+            'title' => cms('programs.mother_support.3.title'),
+            'text' => cms('programs.mother_support.3.text'),
             'cta' => 'Support Health',
         ],
         [
             'tone' => 'sand',
             'icon' => 'flaticon-drops',
-            'title' => 'Hygiene & Supplies',
-            'text' => 'Give essential hygiene and sanitation materials.',
+            'title' => cms('programs.mother_support.4.title'),
+            'text' => cms('programs.mother_support.4.text'),
             'cta' => 'Support Supplies',
         ],
     ];
@@ -37,8 +37,8 @@
     <section class="ilm-mother-story-banner">
         <div class="container">
             <div class="ilm-mother-story-banner__inner">
-                <h1 class="ilm-section-title">Mother's Story</h1>
-                <p class="ilm-section-subtitle">Empowering lives through faith and opportunity.</p>
+                <h1 class="ilm-section-title">{{ cms('programs.mother.title') }}</h1>
+                <p class="ilm-section-subtitle">{{ cms('programs.mother.subtitle') }}</p>
             </div>
         </div>
     </section>
@@ -87,7 +87,7 @@
                     loading="lazy"
                 ></iframe>
             </div>
-            <p class="ilm-mother-video__caption">Her journey of hope and transformation.</p>
+            <p class="ilm-mother-video__caption">{{ cms('programs.mother.video_caption') }}</p>
         </div>
     </section>
     @elseif(!empty($mother->video_url))
@@ -130,13 +130,13 @@
                         </div>
                         <h3 class="ilm-support-way__title">{{ $way['title'] }}</h3>
                         <p class="ilm-support-way__text">{{ $way['text'] }}</p>
-                        <a class="ilm-support-way__btn" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">{{ $way['cta'] }}</a>
+                        <a class="ilm-support-way__btn" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">{{ $way['cta'] }}</a>
                     </article>
                 @endforeach
             </div>
 
             <div class="text-center mt-45">
-                <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Get Involved</a>
+                <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Get Involved</a>
             </div>
         </div>
     </section>
@@ -147,9 +147,9 @@
                 <span>Support the Journey of Transformation</span>
             </div>
             <div class="ilm-mother-cta-band__actions">
-                <a class="tp-btn ilm-btn-outline" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate</a>
+                <a class="tp-btn ilm-btn-outline" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate</a>
                 <a class="tp-btn ilm-btn-outline" href="{{ route('contacts') }}" wire:navigate>Become a Partner</a>
-                <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Get Involved</a>
+                <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Get Involved</a>
             </div>
         </div>
     </section>

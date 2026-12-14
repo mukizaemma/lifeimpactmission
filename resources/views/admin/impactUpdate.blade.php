@@ -1,12 +1,6 @@
 <div class="ilm-admin-page">
 <div class="card-header">
                 <a href="{{ route('impact') }}" class="btn btn-primary" wire:navigate>Back</a>
-                @if (session()->has('success'))
-                    <div class="arlert alert-success">
-                        <button class="close" type="button" data-dismiss="alert">X</button>
-                        {{ session()->get('success') }}
-                    </div>
-                @endif
             </div>
             <main>
                 <div class="container-fluid px-4">

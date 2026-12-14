@@ -56,7 +56,7 @@
                 <div class="col-lg-8">
                     @if($hasCover)
                         <figure class="ilm-update-article__hero">
-                            <a class="popup-image" href="{{ $blog->imageUrl() }}">
+                            <a href="{{ $blog->imageUrl() }}" data-lightbox="post-cover" data-caption="{{ $blog->title }}" aria-label="View photo">
                                 <img src="{{ $blog->imageUrl() }}" alt="{{ $blog->title }}" loading="eager" decoding="async">
                             </a>
                         </figure>
@@ -68,11 +68,13 @@
 
                     @if($galleryImages->count())
                         <div class="ilm-post-gallery">
-                            <h2 class="ilm-post-gallery__title">Moments from the day</h2>
+                            <h2 class="ilm-post-gallery__title">{{ cms('media.post_gallery_title') }}</h2>
                             <div class="ilm-post-gallery__grid">
                                 @foreach($galleryImages as $image)
-                                    <a class="ilm-post-gallery__item popup-image" href="{{ $image->imageUrl() }}" title="{{ $image->caption ?: $blog->title }}">
-                                        <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: $blog->title }}" loading="lazy" decoding="async">
+                                    <a class="ilm-post-gallery__item" href="{{ $image->imageUrl() }}"
+                                       data-lightbox="post-gallery" data-caption="{{ $image->caption }}"
+                                       aria-label="View photo {{ $loop->iteration }} of {{ $loop->count }}">
+                                        <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: $blog->title . ' — photo ' . $loop->iteration }}" loading="lazy" decoding="async">
                                     </a>
                                 @endforeach
                             </div>
@@ -89,11 +91,11 @@
 
                     <div class="ilm-post-cta">
                         <div>
-                            <h3>Help the next young mother thrive</h3>
-                            <p>Partner with us through financial support, resources, volunteering, or your professional skills.</p>
+                            <h3>{{ cms('media.post_cta.title') }}</h3>
+                            <p>{{ cms('media.post_cta.text') }}</p>
                         </div>
                         <div class="ilm-post-cta__actions">
-                            <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
+                            <a class="tp-btn ilm-btn-orange" href="{{ cms('site.donate_url') }}" target="_blank" rel="noopener">Donate Now</a>
                             <a class="tp-btn ilm-btn-outline" href="{{ route('getInvolved') }}" wire:navigate>Partner With Us</a>
                         </div>
                     </div>

@@ -3,46 +3,46 @@
         $storyMilestones = [
             [
                 'icon' => 'flaticon-map',
-                'title' => 'Founded in Rwanda',
-                'text' => 'Impact Life Mission began with a desire to restore hope in communities facing social and economic hardship.',
+                'title' => cms('about.story.1.title'),
+                'text' => cms('about.story.1.text'),
             ],
             [
                 'icon' => 'flaticon-open-book',
-                'title' => 'School Outreaches Began',
-                'text' => 'We started walking into schools with faith-based guidance, mentorship, and messages that help students value their lives.',
+                'title' => cms('about.story.2.title'),
+                'text' => cms('about.story.2.text'),
             ],
             [
                 'icon' => 'flaticon-home',
-                'title' => 'Young Mothers Empowerment',
-                'text' => 'Vocational training, shelter support, food packages, and counseling became a pathway back to dignity for young mothers.',
+                'title' => cms('about.story.3.title'),
+                'text' => cms('about.story.3.text'),
             ],
             [
                 'icon' => 'flaticon-people',
-                'title' => 'Leadership Development Expanded',
-                'text' => 'Mentoring young leaders multiplied our impact beyond one room, one school, or one village.',
+                'title' => cms('about.story.4.title'),
+                'text' => cms('about.story.4.text'),
             ],
         ];
 
         $coreValues = [
             [
                 'icon' => 'flaticon-handshake',
-                'title' => 'Integrity',
-                'text' => 'We serve with honesty, transparency, and faithful stewardship of every opportunity entrusted to us.',
+                'title' => cms('about.values.1.title'),
+                'text' => cms('about.values.1.text'),
             ],
             [
                 'icon' => 'flaticon-love',
-                'title' => 'Compassion',
-                'text' => 'We respond to pain with practical care, listening hearts, and a commitment to restore dignity.',
+                'title' => cms('about.values.2.title'),
+                'text' => cms('about.values.2.text'),
             ],
             [
                 'icon' => 'flaticon-people',
-                'title' => 'Empowerment',
-                'text' => 'We believe vulnerable people can become resilient leaders when given skills, support, and hope.',
+                'title' => cms('about.values.3.title'),
+                'text' => cms('about.values.3.text'),
             ],
             [
                 'icon' => 'flaticon-pray',
-                'title' => 'Faith',
-                'text' => 'Our Christian identity shapes how we mentor, encourage, and walk with communities toward transformation.',
+                'title' => cms('about.values.4.title'),
+                'text' => cms('about.values.4.text'),
             ],
         ];
     @endphp
@@ -63,8 +63,8 @@
                     </div>
                 </div>
                 <div class="col-lg-6 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".3s">
-                    <h2 class="ilm-section-title">Who we are</h2>
-                    <p class="ilm-section-subtitle">A youth-focused Christian organization restoring dignity through faith, skills, and community care.</p>
+                    <h2 class="ilm-section-title">{{ cms('about.who.title') }}</h2>
+                    <p class="ilm-section-subtitle">{{ cms('about.who.subtitle') }}</p>
                     <div class="ilm-about-story__text">
                         <p>{{ $about->description }}</p>
                     </div>
@@ -76,8 +76,8 @@
     <section class="ilm-vision-mission grey-bg">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Vision & Mission</h2>
-                <p class="ilm-section-subtitle">The compass that guides every outreach, training, and act of care.</p>
+                <h2 class="ilm-section-title">{{ cms('about.vm.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('about.vm.subtitle') }}</p>
             </div>
             <div class="row g-4">
                 <div class="col-lg-6 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".2s">
@@ -98,26 +98,26 @@
 
             <div class="ilm-approach mt-60">
                 <div class="text-center mb-40">
-                    <h2 class="ilm-section-title">How we work</h2>
-                    <p class="ilm-section-subtitle">Skills, mentorship, and faith—woven into every program.</p>
+                    <h2 class="ilm-section-title">{{ cms('about.how.title') }}</h2>
+                    <p class="ilm-section-subtitle">{{ cms('about.how.subtitle') }}</p>
                 </div>
                 <div class="row g-4">
                     <div class="col-md-4">
                         <div class="ilm-approach__item">
-                            <h4>Practical Skills</h4>
-                            <p>Vocational training and capacity building that open doors to economic independence.</p>
+                            <h4>{{ cms('about.how.1.title') }}</h4>
+                            <p>{{ cms('about.how.1.text') }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="ilm-approach__item">
-                            <h4>Mentorship</h4>
-                            <p>Guidance and counseling that restore confidence, identity, and healthy choices.</p>
+                            <h4>{{ cms('about.how.2.title') }}</h4>
+                            <p>{{ cms('about.how.2.text') }}</p>
                         </div>
                     </div>
                     <div class="col-md-4">
                         <div class="ilm-approach__item">
-                            <h4>Faith-Driven Values</h4>
-                            <p>Spiritual transformation that shapes responsible leaders and change-makers.</p>
+                            <h4>{{ cms('about.how.3.title') }}</h4>
+                            <p>{{ cms('about.how.3.text') }}</p>
                         </div>
                     </div>
                 </div>
@@ -128,8 +128,8 @@
     <section class="ilm-about-timeline">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Our story</h2>
-                <p class="ilm-section-subtitle">From a local burden in Rwanda to a growing mission of dignity, discipleship, and empowerment.</p>
+                <h2 class="ilm-section-title">{{ cms('about.story.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('about.story.subtitle') }}</p>
             </div>
             <div class="ilm-timeline-grid">
                 @foreach ($storyMilestones as $item)
@@ -148,8 +148,8 @@
     <section class="ilm-core-values grey-bg">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Our core values</h2>
-                <p class="ilm-section-subtitle">The beliefs shaping how we serve young mothers, youth, and vulnerable communities.</p>
+                <h2 class="ilm-section-title">{{ cms('about.values.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('about.values.subtitle') }}</p>
             </div>
             <div class="row g-4">
                 @foreach ($coreValues as $value)
@@ -172,8 +172,8 @@
         <div class="container">
             <div class="row align-items-end g-4">
                 <div class="col-lg-5">
-                    <h2 class="ilm-section-title">Our impact</h2>
-                    <p class="ilm-section-subtitle">Every number points to a young life encouraged, a mother supported, or a community strengthened.</p>
+                    <h2 class="ilm-section-title">{{ cms('about.impact.title') }}</h2>
+                    <p class="ilm-section-subtitle">{{ cms('about.impact.subtitle') }}</p>
                 </div>
                 <div class="col-lg-7">
                     <div class="ilm-about-impact__grid">
@@ -193,8 +193,8 @@
     <section class="ilm-team-section">
         <div class="container">
             <div class="text-center mb-50">
-                <h2 class="ilm-section-title">Meet our team</h2>
-                <p class="ilm-section-subtitle">Hands and hearts committed to seeing young lives thrive.</p>
+                <h2 class="ilm-section-title">{{ cms('about.team.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('about.team.subtitle') }}</p>
             </div>
             <div class="row justify-content-center">
                 @foreach ($staff as $member)
@@ -216,8 +216,8 @@
     <section class="ilm-partner-strip grey-bg">
         <div class="container">
             <div class="text-center mb-40">
-                <h2 class="ilm-section-title">Our partners</h2>
-                <p class="ilm-section-subtitle">Friends who walk with us in transforming communities.</p>
+                <h2 class="ilm-section-title">{{ cms('about.partners.title') }}</h2>
+                <p class="ilm-section-subtitle">{{ cms('about.partners.subtitle') }}</p>
             </div>
             <div class="row">
                 <div class="col-12">
