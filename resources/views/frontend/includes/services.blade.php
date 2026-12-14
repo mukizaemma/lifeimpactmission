@@ -60,7 +60,7 @@
                     $img = !empty($rs->image)
                         ? ilm_image_url('images/projects', $rs->image) : ($rs->fallback_image ?? asset('assets/img/blog/blog-1.jpg'));
                 @endphp
-                <div class="col-6 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".{{ min($loop->iteration + 1, 5) }}s">
+                <div class="col-md-6 col-12 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".{{ min($loop->iteration + 1, 5) }}s">
                     <article class="ilm-key-card">
                         <a href="{{ $href }}" class="ilm-key-card__media" wire:navigate>
                             <img src="{{ $img }}" alt="{{ $rs->title }}" loading="lazy" decoding="async" width="480" height="280">

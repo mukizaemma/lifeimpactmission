@@ -1,11 +1,12 @@
 <!doctype html>
-<html class="no-js" lang="zxx">
+<html class="no-js" lang="en">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="x-ua-compatible" content="ie=edge">
     <title>{{ $title ?? ($setting->company ?? 'Impact Life Mission') }}</title>
     <meta name="description" content="Impact Life Mission empowers young mothers and vulnerable youth in Rwanda through vocational training, shelter and food support, health insurance, hygiene materials, mentorship, and faith—building pathways to lasting independence.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#1a1410">
 
     <link rel="preconnect" href="https://img.youtube.com" crossorigin>
     <link rel="dns-prefetch" href="https://img.youtube.com">
@@ -28,6 +29,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/spacing.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/ilm-home.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/ilm-refresh.css') }}?v={{ @filemtime(public_path('assets/css/ilm-refresh.css')) }}">
     @livewireStyles
 </head>
 
@@ -43,7 +45,7 @@
     <div class="tpoffcanvas-area">
         <div class="tpoffcanvas">
             <div class="tpoffcanvas__close-btn">
-                <button class="close-btn"><i class="fal fa-times"></i></button>
+                <button class="close-btn" aria-label="Close menu"><i class="fal fa-times"></i></button>
             </div>
             <div class="tpoffcanvas__logo">
                 <a href="{{ route('home') }}" wire:navigate>
@@ -54,6 +56,10 @@
                 
             </div>
             <div class="tp-main-menu-mobile d-xl-none"></div>
+            <div class="ilm-offcanvas-cta d-xl-none">
+                <a class="tp-btn ilm-btn-orange" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate Now</a>
+                <a class="tp-btn ilm-btn-ghost" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
+            </div>
             {{-- <div class="tpoffcanvas__contact-info">
                 <div class="tpoffcanvas__contact-title">
                     <h5>Contact us</h5>
@@ -98,7 +104,7 @@
         <div id="header-sticky" class="tp-header-3__area">
             <div class="container">
                 <div class="row align-items-center">
-                    <div class="col-xl-1 col-lg-6 col-md-4 col-7">
+                    <div class="col-xl-1 col-lg-6 col-md-4 col-5">
                         <div class="tp-header-3__logo">
                             <a href="{{route('home')}}" wire:navigate>
                                 <img src="{{ ilm_image_url('images', $setting->logo ?? '') }}" alt="" width="90px">
@@ -145,7 +151,7 @@
                             </nav>
                         </div>
                     </div>
-                    <div class="col-xl-1 col-lg-6 col-md-8 col-5">
+                    <div class="col-xl-1 col-lg-6 col-md-8 col-7">
                         <div class="tp-header-3__right-box">
                             <div class="tp-header-3__right-action text-end">
                                 <ul class="d-flex align-items-center justify-content-end">
@@ -159,9 +165,12 @@
                                             <a class="tp-btn" href="https://secure.qgiv.com/for/impactlifemission" target="_blank">Donate Now</a>
                                         </div>
                                     </li>  
+                                    <li class="d-md-none">
+                                        <a class="ilm-header-donate-mobile" href="https://secure.qgiv.com/for/impactlifemission" target="_blank" rel="noopener">Donate</a>
+                                    </li>
                                     <li>
                                         <div class="tp-header-3__bar d-xl-none">
-                                            <button class="tp-menu-bar"><i class="fa-solid fa-bars-staggered"></i></button>
+                                            <button class="tp-menu-bar" aria-label="Open menu"><i class="fa-solid fa-bars-staggered"></i></button>
                                         </div>
                                     </li>                                  
                                 </ul>

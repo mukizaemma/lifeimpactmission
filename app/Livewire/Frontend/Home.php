@@ -9,6 +9,7 @@ use App\Models\Event;
 use App\Models\Gallery;
 use App\Models\Impact;
 use App\Models\Mother;
+use App\Models\News;
 use App\Models\Partner;
 use App\Models\Slide;
 use App\Models\Team;
@@ -75,6 +76,7 @@ class Home extends Component
             'about' => Background::first(),
             'mission' => About::first(),
             'mothers' => $mothers,
+            'spotlight' => News::spotlight(),
         ]);
     }
 }

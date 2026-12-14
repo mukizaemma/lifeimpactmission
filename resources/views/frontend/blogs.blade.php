@@ -8,20 +8,27 @@
                 <p class="ilm-section-subtitle">Stories, progress, and highlights from our programs across Rwanda.</p>
             </div>
 
+            @if(!empty($spotlight))
+                <div class="ilm-updates-spotlight mb-50">
+                    @include('frontend.includes.home-spotlight')
+                </div>
+            @endif
+
             <div class="row g-4">
                 @forelse ($news as $blog)
-                <div class="col-xl-4 col-lg-4 col-md-6 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".{{ min($loop->iteration + 1, 5) }}s">
+                @continue(!empty($spotlight) && $blog->id === $spotlight->id)
+                <div class="col-xl-4 col-lg-4 col-sm-6 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".{{ min($loop->iteration + 1, 5) }}s">
                     <article class="ilm-update-card">
                         <a href="{{ route('postSingle', $blog->slug) }}" class="ilm-update-card__media" wire:navigate>
                             <img src="{{ ilm_image_url('images/news', $blog->image) }}" alt="{{ $blog->title }}" loading="lazy" decoding="async">
                         </a>
                         <div class="ilm-update-card__body">
-                            <span class="ilm-update-date">{{ optional($blog->created_at)->format('d M, Y') }}</span>
+                            <span class="ilm-update-date">{{ optional($blog->displayDate())->format('d M, Y') }}</span>
                             <h3 class="ilm-update-card__title">
                                 <a href="{{ route('postSingle', $blog->slug) }}" wire:navigate>{{ $blog->title }}</a>
                             </h3>
                             <p class="ilm-update-card__excerpt">
-                                {{ Str::limit(strip_tags($blog->body), 110, '...') }}
+                                {{ $blog->excerpt(110) }}
                             </p>
                             <a class="tp-btn ilm-btn-orange ilm-btn-sm" href="{{ route('postSingle', $blog->slug) }}" wire:navigate>Read More</a>
                         </div>

@@ -240,7 +240,7 @@
     function escapeHtml(value) {
         return String(value || '')
             .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
+            .replace(/[<]/g, '&lt;')
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
@@ -259,10 +259,10 @@
             setModalMode(modal, 0);
             body.innerHTML =
                 '<div class="ilm-ig-feed-modal__empty">' +
-                '<i class="fab fa-instagram" aria-hidden="true"></i>' +
-                '<p>No Instagram posts are ready to display yet. Add post URLs in Contacts Settings.</p>' +
-                '<a class="tp-btn ilm-btn-orange" href="' + escapeHtml(profile) + '" target="_blank" rel="noopener noreferrer">Visit our Instagram</a>' +
-                '</div>';
+                '<i class="fab fa-instagram" aria-hidden="true"><\/i>' +
+                '<p>No Instagram posts are ready to display yet. Add post URLs in Contacts Settings.<\/p>' +
+                '<a class="tp-btn ilm-btn-orange" href="' + escapeHtml(profile) + '" target="_blank" rel="noopener noreferrer">Visit our Instagram<\/a>' +
+                '<\/div>';
             return;
         }
 
@@ -276,16 +276,16 @@
                 html +=
                     '<iframe data-src="' + escapeHtml(post.embed_url) + '" ' +
                     'class="ilm-ig-feed-modal__embed" title="Instagram ' + type + ' from Impact Life Mission" ' +
-                    'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>';
+                    'loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen><\/iframe>';
             } else if (post.image) {
                 html +=
                     '<a href="' + escapeHtml(post.permalink || profile) + '" target="_blank" rel="noopener noreferrer" class="ilm-ig-feed-modal__thumb">' +
                     '<img src="' + escapeHtml(post.image) + '" alt="Instagram post from Impact Life Mission" loading="lazy" decoding="async">' +
-                    '</a>';
+                    '<\/a>';
             }
-            html += '</article>';
+            html += '<\/article>';
         });
-        html += '</div>';
+        html += '<\/div>';
         body.innerHTML = html;
 
         // Activate embeds only after the modal is open (keeps homepage free of IG iframes).
@@ -333,9 +333,9 @@
         if (!feedCache && body) {
             body.innerHTML =
                 '<div class="ilm-ig-feed-modal__loading" data-ilm-ig-loading>' +
-                '<span class="ilm-ig-feed-modal__spinner" aria-hidden="true"></span>' +
-                '<p>Loading posts…</p>' +
-                '</div>';
+                '<span class="ilm-ig-feed-modal__spinner" aria-hidden="true"><\/span>' +
+                '<p>Loading posts…<\/p>' +
+                '<\/div>';
         }
 
         if (feedUrl) {

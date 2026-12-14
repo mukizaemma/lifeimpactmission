@@ -26,7 +26,7 @@ class UpdateShow extends Component
 
         return view('frontend.blog', [
             'blog' => $blog,
-            'images' => $blog->Blogimages()->latest()->get(),
+            'images' => $blog->Blogimages()->oldest()->get(),
             'relatedBlogs' => News::where('id', '!=', $blog->id)->latest()->take(6)->get(),
             'programs' => Program::latest()->get(),
             'about' => Background::first(),

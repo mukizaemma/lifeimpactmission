@@ -32,8 +32,25 @@
                                         </div>
                                     </div>
 
+
+                                            <div class="row mt-3 g-3 align-items-end ilm-admin-featured">
+                                                <div class="col-lg-4 col-sm-12">
+                                                    <label for="event_date" class="form-label">Event date <small class="text-muted">(optional)</small></label>
+                                                    <input type="date" name="event_date" id="event_date" class="form-control" value="{{ old('event_date', optional($blog->event_date)->format('Y-m-d')) }}">
+                                                </div>
+                                                <div class="col-lg-4 col-sm-12">
+                                                    <label for="featured_label" class="form-label">Highlight label <small class="text-muted">(optional)</small></label>
+                                                    <input type="text" name="featured_label" id="featured_label" class="form-control" maxlength="60" placeholder="e.g. Recent Achievement, Trending" value="{{ old('featured_label', $blog->featured_label) }}">
+                                                </div>
+                                                <div class="col-lg-4 col-sm-12">
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" role="switch" name="is_featured" value="1" id="is_featured" @checked(old('is_featured', $blog->is_featured))>
+                                                        <label class="form-check-label" for="is_featured"><strong>Feature on home page</strong><br><small class="text-muted">Only one post is featured at a time.</small></label>
+                                                    </div>
+                                                </div>
+                                            </div>
                                     <div class="row mt-3">
-                                        <div class="col--12">
+                                        <div class="col-12">
                                             <label for="summernote" class="form-label">Body</label>
                                             <textarea class="form-control" id="blogBody" rows="5" name="body">{!!$blog->body!!}</textarea>
                                         </div>
@@ -53,7 +70,7 @@
                                             </div>
                                         </div>
                                         <div class="col-lg-4 col-sm-12">
-                                            <label for="image" class="form-label">Change Gallery Images</label>
+                                            <label for="image" class="form-label">Replace Gallery Images <small class="text-muted">({{ $blog->Blogimages()->count() }} now)</small></label>
                                             <div class="input-group">
 
                                                 <input type="file" class="form-control" name="gallery[]" multiple>

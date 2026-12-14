@@ -2,6 +2,9 @@
 {{-- 1. Hero --}}
     @include('frontend.includes.slides')
 
+    {{-- 1b. Recent achievement — the one featured update --}}
+    @include('frontend.includes.home-spotlight')
+
     {{-- 2. About + Vision / Mission (mockup split) --}}
     @include('frontend.includes.home-need')
 

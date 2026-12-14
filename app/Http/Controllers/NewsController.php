@@ -60,6 +60,8 @@ class NewsController extends Controller
         $request->validate([
             'image' => app(ImageUploadService::class)->validationRules(true, false),
             'gallery.*' => app(ImageUploadService::class)->validationRules(true, false),
+            'featured_label' => ['nullable', 'string', 'max:60'],
+            'event_date' => ['nullable', 'date'],
         ]);
 
         $fileName = '';
@@ -82,9 +84,16 @@ class NewsController extends Controller
                 'author' => $request->input('author'),
                 'body' => $request->input('body'),
                 'image' => $fileName,
-                'slug' => $slug
+                'slug' => $slug,
+                'featured_label' => $request->input('featured_label') ?: null,
+                'event_date' => $request->input('event_date') ?: null,
             ]
         );
+
+        if ($request->boolean('is_featured')) {
+            $blog->makeOnlyFeatured();
+            $blog->save();
+        }
 
         try {
             if ($request->hasFile('gallery')) {
@@ -114,6 +123,8 @@ class NewsController extends Controller
         $request->validate([
             'image' => app(ImageUploadService::class)->validationRules(true, false),
             'gallery.*' => app(ImageUploadService::class)->validationRules(true, false),
+            'featured_label' => ['nullable', 'string', 'max:60'],
+            'event_date' => ['nullable', 'date'],
         ]);
 
         $blog = News::find($id);
@@ -148,6 +159,13 @@ class NewsController extends Controller
         $blog->author = $request->input('author');
         $blog->body = $request->input('body');
         $blog->slug = Str::of($request->input('title'))->slug();
+        $blog->featured_label = $request->input('featured_label') ?: null;
+        $blog->event_date = $request->input('event_date') ?: null;
+        if ($request->boolean('is_featured')) {
+            $blog->makeOnlyFeatured();
+        } else {
+            $blog->is_featured = false;
+        }
         $blog->save();
 
         return redirect('blogs')->with('success', 'News post has been updated successfully');
@@ -174,7 +192,7 @@ class NewsController extends Controller
             ->with('success', 'News deleted successfully');
     }
 
-    public function publish(Blog $blog): RedirectResponse
+    public function publish(News $blog)
     {
         $blog->published_at = now();
         $blog->published_by = auth()->id();

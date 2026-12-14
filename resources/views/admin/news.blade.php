@@ -28,6 +28,7 @@
                                         <th>Blog Title</th>
                                         <th>Description</th>
                                         <th>Image</th>
+                                        <th>Home page</th>
                                         <th>Action</th>
                                     </tr>
                                 </thead>
@@ -37,9 +38,16 @@
                                         <tr>
                                             <td>{{ $rs->created_at }}</td>
                                             <td>{{ $rs->title }}</td>
-                                            <td>{!! $rs->body !!}</td>
+                                            <td>{{ $rs->excerpt(140) }}</td>
                                             <td>
                                                 <img src="{{ ilm_image_url('images/news', $rs->image) }}" alt="" width="150px">
+                                            </td>
+                                            <td>
+                                                @if($rs->is_featured)
+                                                    <span class="badge bg-warning text-dark">★ Featured</span>
+                                                @else
+                                                    <span class="text-muted">—</span>
+                                                @endif
                                             </td>
                                             <td>
                                                 <div class="btn-group">
@@ -91,6 +99,23 @@
                                                 </div>
                                             </div>
 
+
+                                            <div class="row mb-3 g-3 align-items-end ilm-admin-featured">
+                                                <div class="col-lg-4 col-sm-12">
+                                                    <label for="event_date" class="form-label">Event date <small class="text-muted">(optional)</small></label>
+                                                    <input type="date" name="event_date" id="event_date" class="form-control" value="{{ old('event_date') }}">
+                                                </div>
+                                                <div class="col-lg-4 col-sm-12">
+                                                    <label for="featured_label" class="form-label">Highlight label <small class="text-muted">(optional)</small></label>
+                                                    <input type="text" name="featured_label" id="featured_label" class="form-control" maxlength="60" placeholder="e.g. Recent Achievement, Trending" value="{{ old('featured_label') }}">
+                                                </div>
+                                                <div class="col-lg-4 col-sm-12">
+                                                    <div class="form-check form-switch">
+                                                        <input class="form-check-input" type="checkbox" role="switch" name="is_featured" value="1" id="is_featured" @checked(old('is_featured'))>
+                                                        <label class="form-check-label" for="is_featured"><strong>Feature on home page</strong><br><small class="text-muted">Only one post is featured at a time.</small></label>
+                                                    </div>
+                                                </div>
+                                            </div>
                                             <div class="row">
                                                 <div class="mb-3">
                                                     <label for="summernote" class="form-label">Body</label>
@@ -110,7 +135,7 @@
                                                     </div>
                                                 </div>
                                                 <div class="col-lg-6 col-sm-12">
-                                                    <label for="gallery" class="form-label">Upload up to 3 more Images</label>
+                                                    <label for="gallery" class="form-label">Gallery images (select several)</label>
                                                     <div class="input-group">
 
                                                         <input type="file"class="form-control" id="gallery"

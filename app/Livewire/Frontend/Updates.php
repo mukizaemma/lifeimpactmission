@@ -18,6 +18,7 @@ class Updates extends Component
     {
         return view('frontend.blogs', [
             'news' => News::latest()->paginate(20),
+            'spotlight' => $this->getPage() === 1 ? News::spotlight() : null,
             'programs' => Program::latest()->get(),
             'about' => Background::first(),
         ]);
