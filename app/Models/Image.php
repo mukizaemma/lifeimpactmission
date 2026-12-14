@@ -6,11 +6,18 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
+/**
+ * A photo in the Image Gallery: either uploaded to the gallery (folder "gallery")
+ * or a photo of an Update/post shown in the gallery (news_id set, folder "news" or "galleries").
+ */
 class Image extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     protected $table = 'images';
 
@@ -25,6 +32,17 @@ class Image extends Model
     public function program()
     {
         return $this->belongsTo(Program::class);
+    }
+
+    public function post()
+    {
+        return $this->belongsTo(News::class, 'news_id');
+    }
+
+    /** True when the photo belongs to an Update (removing it only hides it from the gallery). */
+    public function isFromPost(): bool
+    {
+        return ! empty($this->news_id);
     }
 
     /**
@@ -51,20 +69,21 @@ class Image extends Model
     }
 
     /**
-     * Position for a freshly uploaded image: above everything else.
+     * Position for a freshly added image: above everything else.
      */
     public static function topPosition(): int
     {
-        return ((int) static::min('sort_order')) - 1;
+        return ((int) static::withTrashed()->min('sort_order')) - 1;
     }
 
     /**
-     * Groups of images that share the same file content, keyed by hash.
+     * Groups of visible images that share the same file content, keyed by hash.
+     * Within a group, photos that belong to a post come first so they are the copy kept.
      */
-    public static function duplicateGroups(): Collection
+    public static function duplicateGroups(): \Illuminate\Support\Collection
     {
         if (! static::hasOrderingColumns()) {
-            return new Collection();
+            return collect();
         }
 
         $hashes = static::query()
@@ -77,7 +96,26 @@ class Image extends Model
             ->whereIn('hash', $hashes)
             ->ordered()
             ->get()
-            ->groupBy('hash');
+            ->toBase()
+            ->groupBy('hash')
+            ->map(function ($group) {
+                // Keep a photo used by an update first, then the one highest in the gallery.
+                $sorted = $group->all();
+                usort($sorted, fn ($a, $b) => [$a->isFromPost() ? 0 : 1, (int) $a->sort_order, -$a->id]
+                    <=> [$b->isFromPost() ? 0 : 1, (int) $b->sort_order, -$b->id]);
+
+                return new Collection($sorted);
+            });
+    }
+
+    public function folderName(): string
+    {
+        return $this->folder ?: 'gallery';
+    }
+
+    public function storagePath(): string
+    {
+        return 'images/' . $this->folderName() . '/' . ltrim((string) $this->image, '/');
     }
 
     public function imageUrl(): string
@@ -86,6 +124,31 @@ class Image extends Model
             return asset('assets/img/gallery/gallery-1.jpg');
         }
 
-        return asset('storage/images/gallery/' . ltrim($this->image, '/'));
+        return asset('storage/' . $this->storagePath());
+    }
+
+    /**
+     * Remove from the gallery. Gallery uploads are deleted with their file (unless another
+     * row uses the same file); post photos are only hidden, the post keeps them.
+     */
+    public function removeFromGallery(): void
+    {
+        if ($this->isFromPost()) {
+            $this->delete();
+
+            return;
+        }
+
+        $shared = static::withTrashed()
+            ->whereKeyNot($this->getKey())
+            ->where('image', $this->image)
+            ->where(fn ($q) => $q->where('folder', $this->folderName())->orWhereNull('folder'))
+            ->exists();
+
+        if (! $shared && $this->image) {
+            Storage::disk('public')->delete($this->storagePath());
+        }
+
+        $this->forceDelete();
     }
 }

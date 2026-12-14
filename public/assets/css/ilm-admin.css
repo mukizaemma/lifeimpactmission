@@ -140,14 +140,17 @@
 
 /* Website content editor */
 .ilm-content-tabs {
-  flex-wrap: nowrap;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  row-gap: 8px;
   border-bottom: 0;
   gap: 4px;
 }
 
 .ilm-content-tabs .nav-link {
   white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
   border-radius: 999px !important;
   border: 1px solid #dee2e6 !important;
   color: #495057;
@@ -204,4 +207,103 @@
 /* SweetAlert should sit above Bootstrap modals */
 .swal2-container {
   z-index: 20000 !important;
+}
+
+/* Gallery: photos that come from Updates */
+.ilm-gallery-tile__source {
+  position: absolute;
+  left: 42px;
+  top: 10px;
+}
+
+/* Multi-upload preview */
+.ilm-upload-preview:empty {
+  display: none;
+}
+
+.ilm-upload-preview {
+  margin-top: 14px;
+}
+
+.ilm-upload-preview__head {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.ilm-upload-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 10px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.ilm-upload-preview__item {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1f3f5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.ilm-upload-preview__item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+}
+
+.ilm-upload-preview__item.is-busy img {
+  opacity: 0.45;
+  filter: grayscale(0.4);
+}
+
+.ilm-upload-preview__item.is-busy::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 26px);
+  left: calc(50% - 12px);
+  width: 24px;
+  height: 24px;
+  border: 3px solid #b87030;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: ilm-spin 0.8s linear infinite;
+}
+
+@keyframes ilm-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ilm-upload-preview__meta {
+  display: block;
+  padding: 5px 7px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: #495057;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: #fff;
+}
+
+.ilm-upload-preview__remove {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ilm-upload-preview__remove:hover {
+  background: #dc3545;
 }

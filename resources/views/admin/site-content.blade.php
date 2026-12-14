@@ -12,20 +12,23 @@
             <a href="{{ url('/') }}" target="_blank" rel="noopener" class="btn btn-light"><i class="fa fa-external-link-alt"></i> View website</a>
         </div>
 
-        <ul class="nav nav-pills ilm-content-tabs mb-3">
+        <ul class="nav nav-pills ilm-content-tabs mb-3" role="tablist">
             @foreach($groups as $groupKey => $group)
-                <li class="nav-item">
-                    <a class="nav-link {{ $tab === $groupKey ? 'active' : '' }}" href="{{ route('siteContent', ['tab' => $groupKey]) }}" wire:navigate>
+                <li class="nav-item" role="presentation">
+                    {{-- Plain link: works without JavaScript too (full page load); the script below switches instantly. --}}
+                    <a class="nav-link {{ $tab === $groupKey ? 'active' : '' }}" href="{{ route('siteContent', ['tab' => $groupKey]) }}"
+                       role="tab" data-content-tab="{{ $groupKey }}" aria-controls="content-pane-{{ $groupKey }}"
+                       aria-selected="{{ $tab === $groupKey ? 'true' : 'false' }}">
                         {{ $group['label'] }}
                     </a>
                 </li>
             @endforeach
         </ul>
 
-        @php $group = $groups[$tab]; @endphp
-        <div class="card mb-4">
+        @foreach($groups as $groupKey => $group)
+        <div class="card mb-4 ilm-content-pane" id="content-pane-{{ $groupKey }}" role="tabpanel" data-content-pane="{{ $groupKey }}" @if($tab !== $groupKey) hidden @endif>
             <div class="card-body">
-                <form action="{{ route('updateSiteContent', $tab) }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('updateSiteContent', $groupKey) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @foreach($group['fields'] as $key => $field)
                         @php
@@ -78,6 +81,32 @@
                 </form>
             </div>
         </div>
+        @endforeach
     </div>
 </main>
+
+<script>
+    (function () {
+        // Switch tabs without reloading; keep ?tab= in the address so saving returns to the same tab.
+        if (window.__ilmContentTabs) return;
+        window.__ilmContentTabs = true;
+        document.addEventListener('click', function (e) {
+            var link = e.target.closest && e.target.closest('[data-content-tab]');
+            if (!link || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            var key = link.getAttribute('data-content-tab');
+            var pane = document.querySelector('[data-content-pane="' + key + '"]');
+            if (!pane) return;
+            e.preventDefault();
+            document.querySelectorAll('[data-content-tab]').forEach(function (a) {
+                var on = a === link;
+                a.classList.toggle('active', on);
+                a.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            document.querySelectorAll('[data-content-pane]').forEach(function (p) { p.hidden = p !== pane; });
+            var url = new URL(window.location.href);
+            url.searchParams.set('tab', key);
+            history.replaceState(history.state, '', url.toString());
+        });
+    })();
+</script>
 </div>

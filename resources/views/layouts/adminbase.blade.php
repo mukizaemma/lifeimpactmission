@@ -80,7 +80,8 @@
         <script src="{{ asset('assets/admin/js/scripts.js') }}"></script>
         <script src="https://code.jquery.com/jquery-3.4.1.slim.min.js" crossorigin="anonymous"></script>
         <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-lite.min.js"></script>
-        <script src="{{ asset('assets/js/ilm-image-upload.js') }}"></script>
+        <script src="{{ asset('assets/js/ilm-image-upload.js') }}?v={{ @filemtime(public_path('assets/js/ilm-image-upload.js')) }}"></script>
+        <script src="{{ asset('assets/js/ilm-upload-preview.js') }}?v={{ @filemtime(public_path('assets/js/ilm-upload-preview.js')) }}"></script>
         @livewireScripts
         <script src="{{ asset('assets/js/ilm-admin-spa.js') }}"></script>
     </body>

@@ -121,6 +121,9 @@
     var enforceMin = !allowUnderMin(input);
     var dt = new DataTransfer();
     var messages = [];
+    var failed = [];
+    input.dataset.ilmProcessing = '1';
+    input.dispatchEvent(new CustomEvent('ilm:files-processing', { bubbles: true }));
 
     for (var i = 0; i < input.files.length; i++) {
       var file = input.files[i];
@@ -137,14 +140,23 @@
         dt.items.add(optimized);
         messages.push(file.name + ' → ' + formatKb(optimized.size));
       } catch (err) {
+        if (input.multiple) {
+          // With several photos, skip only the one that cannot be used.
+          failed.push({ name: file.name, message: err.message || 'Invalid image' });
+          continue;
+        }
         setStatus(input, err.message || 'Invalid image', true);
         input.value = '';
+        delete input.dataset.ilmProcessing;
+        input.dispatchEvent(new CustomEvent('ilm:files-ready', { bubbles: true, detail: { failed: [{ name: file.name, message: err.message || 'Invalid image' }] } }));
         return;
       }
     }
 
     input.files = dt.files;
-    setStatus(input, messages.join(' · '), false);
+    setStatus(input, failed.length ? failed.length + ' photo(s) skipped — see below.' : messages.join(' · '), failed.length > 0);
+    delete input.dataset.ilmProcessing;
+    input.dispatchEvent(new CustomEvent('ilm:files-ready', { bubbles: true, detail: { failed: failed } }));
   }
 
   function bind(input) {

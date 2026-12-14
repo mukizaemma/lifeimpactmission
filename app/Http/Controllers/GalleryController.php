@@ -65,6 +65,7 @@ class GalleryController extends Controller
         $added = 0;
         $skipped = 0;
         $failed = [];
+        $fromPosts = [];
         // Reverse so the first selected file ends up first in the gallery.
         foreach (array_reverse($files) as $file) {
             try {
@@ -77,9 +78,13 @@ class GalleryController extends Controller
             $path = 'images/gallery/' . ltrim($filename, '/');
             $hash = Storage::disk('public')->exists($path) ? md5_file(Storage::disk('public')->path($path)) : null;
 
-            if ($hash && Image::where('hash', $hash)->exists()) {
+            $existing = $hash ? Image::with('post')->where('hash', $hash)->first() : null;
+            if ($existing) {
                 Storage::disk('public')->delete($path);
                 $skipped++;
+                if ($existing->post) {
+                    $fromPosts[$existing->post->title] = true;
+                }
                 continue;
             }
 
@@ -97,6 +102,9 @@ class GalleryController extends Controller
         if ($skipped) {
             $message .= " {$skipped} duplicate" . ($skipped === 1 ? ' was skipped because it is' : 's were skipped because they are') . ' already in the gallery.';
         }
+        if ($fromPosts) {
+            $message .= ' (Already shown from the update: “' . implode('”, “', array_keys($fromPosts)) . '”.)';
+        }
 
         if ($failed) {
             $message = ($added ? $message . ' ' : '') . count($failed) . ' could not be uploaded — ' . implode(' | ', array_reverse($failed));
@@ -104,7 +112,7 @@ class GalleryController extends Controller
             return redirect()->route('images')->with($added ? 'warning' : 'error', $message);
         }
 
-        return redirect()->route('images')->with($added ? 'success' : 'warning', $added ? $message : 'Nothing was added: the selected images are already in the gallery.');
+        return redirect()->route('images')->with($added ? 'success' : 'warning', $added ? $message : 'Nothing was added: the selected images are already in the gallery.' . ($fromPosts ? ' (Shown from the update: “' . implode('”, “', array_keys($fromPosts)) . '”.)' : ''));
     }
 
     /**
@@ -131,8 +139,9 @@ class GalleryController extends Controller
     {
         $removed = 0;
         foreach (Image::duplicateGroups() as $group) {
+            // The first copy is kept (a photo used by an update is preferred).
             foreach ($group->slice(1) as $copy) {
-                $this->deleteImage($copy, $group->first()->image);
+                $copy->removeFromGallery();
                 $removed++;
             }
         }
@@ -141,14 +150,6 @@ class GalleryController extends Controller
             $removed ? 'success' : 'info',
             $removed ? "{$removed} duplicate image" . ($removed === 1 ? ' has' : 's have') . ' been removed.' : 'No duplicate images were found.'
         );
-    }
-
-    private function deleteImage(Image $image, ?string $keepFile = null): void
-    {
-        if ($image->image && $image->image !== $keepFile) {
-            Storage::disk('public')->delete('images/gallery/' . ltrim($image->image, '/'));
-        }
-        $image->delete();
     }
 
     /**
@@ -197,7 +198,8 @@ class GalleryController extends Controller
         $data->program_id = $request->input('program_id') ?: null;
 
         try {
-            if ($request->hasFile('image')) {
+            // Photos that belong to an update are replaced from the update itself.
+            if ($request->hasFile('image') && ! $data->isFromPost()) {
                 $data->image = $this->storeOptimizedImage(
                     $request->file('image'),
                     'images/gallery',
@@ -225,10 +227,11 @@ class GalleryController extends Controller
     public function destroy($id)
     {
         $image = Image::findOrFail($id);
-        // Another record may point at the same file (old duplicates); keep the file then.
-        $shared = Image::where('image', $image->image)->whereKeyNot($image->id)->exists();
-        $this->deleteImage($image, $shared ? $image->image : null);
+        $fromPost = $image->isFromPost();
+        $image->removeFromGallery();
 
-        return redirect()->back()->with('success', 'Image has been deleted');
+        return redirect()->back()->with('success', $fromPost
+            ? 'The photo has been removed from the gallery. It is still shown on its update.'
+            : 'Image has been deleted');
     }
 }

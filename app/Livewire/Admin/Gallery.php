@@ -12,7 +12,7 @@ class Gallery extends AdminComponent
     public function render()
     {
         return $this->adminView('admin.gallery', [
-            'images' => Image::with('program')->ordered()->get(),
+            'images' => Image::with(['program', 'post'])->ordered()->get(),
             'programs' => Program::forGallery()->get(),
             'duplicateGroups' => Image::duplicateGroups(),
         ]);

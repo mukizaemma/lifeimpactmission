@@ -132,10 +132,11 @@
                                                     <label for="gallery" class="form-label">Gallery images (select several)</label>
                                                     <div class="input-group">
 
-                                                        <input type="file"class="form-control" id="gallery"
-                                                            name="gallery[]" multiple>
+                                                        <input type="file" class="form-control" id="gallery"
+                                                            name="gallery[]" multiple data-ilm-preview="#newsGalleryPreview">
 
                                                     </div>
+                                                    <div id="newsGalleryPreview" class="ilm-upload-preview" aria-live="polite"></div>
                                                 </div>
                                             </div>
                                         </div>

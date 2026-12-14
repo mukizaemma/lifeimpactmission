@@ -18,10 +18,18 @@
                             <img src="{{ $data->imageUrl() }}" alt="" class="img-fluid rounded shadow-sm">
                         </div>
                         <div class="col-md-8">
-                            <div class="mb-3">
-                                <label for="image" class="form-label">Replace photo <small class="text-muted">(optional)</small></label>
-                                <input type="file" id="image" name="image" class="form-control" accept="image/*">
-                            </div>
+                            @if($data->isFromPost())
+                                <div class="alert alert-info">
+                                    <i class="fa fa-newspaper"></i> This photo comes from the update
+                                    <strong>{{ $data->post->title ?? '' }}</strong>. To replace it, edit
+                                    @if($data->post)<a href="{{ route('editBlog', $data->news_id) }}" wire:navigate>that update</a>@else that update @endif.
+                                </div>
+                            @else
+                                <div class="mb-3">
+                                    <label for="image" class="form-label">Replace photo <small class="text-muted">(optional)</small></label>
+                                    <input type="file" id="image" name="image" class="form-control" accept="image/*">
+                                </div>
+                            @endif
                             <div class="mb-3">
                                 <label for="program_id" class="form-label">Program</label>
                                 <select name="program_id" id="program_id" class="form-select">

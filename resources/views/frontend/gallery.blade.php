@@ -17,6 +17,12 @@
                 <li class="nav-item" role="presentation">
                     <button class="nav-link active" id="all-tab" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">All</button>
                 </li>
+                @php $postPhotos = $gallery->filter->isFromPost(); @endphp
+                @if($postPhotos->count())
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="updates-tab" data-bs-toggle="tab" data-bs-target="#from-updates" type="button" role="tab">From our updates</button>
+                    </li>
+                @endif
                 @foreach($programs as $program)
                     @if($program->images->count())
                         <li class="nav-item" role="presentation">
@@ -33,7 +39,7 @@
                     <div class="row g-4">
                         @forelse($gallery as $image)
                             <div class="col-xl-4 col-lg-4 col-md-6 wow tpfadeUp" data-wow-duration=".9s" data-wow-delay=".2s">
-                                <a class="ilm-gallery-item popup-image" href="{{ $image->imageUrl() }}">
+                                <a class="ilm-gallery-item" href="{{ $image->imageUrl() }}" data-lightbox="gallery-all" data-caption="{{ $image->caption }}">
                                     <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: 'Gallery moment' }}" loading="lazy" decoding="async">
                                 </a>
                                 @if(!empty($image->caption))
@@ -52,13 +58,30 @@
                     </div>
                 </div>
 
+                @if($postPhotos->count())
+                    <div class="tab-pane fade" id="from-updates" role="tabpanel">
+                        <div class="row g-4">
+                            @foreach($postPhotos as $image)
+                                <div class="col-xl-4 col-lg-4 col-md-6">
+                                    <a class="ilm-gallery-item" href="{{ $image->imageUrl() }}" data-lightbox="gallery-updates" data-caption="{{ $image->caption }}">
+                                        <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: 'Photo from our updates' }}" loading="lazy" decoding="async">
+                                    </a>
+                                    @if($image->post)
+                                        <p class="ilm-gallery-caption"><a href="{{ route('postSingle', $image->post->slug) }}" wire:navigate>{{ $image->post->title }}</a></p>
+                                    @endif
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
+
                 @foreach($programs as $program)
                     @if($program->images->count())
                         <div class="tab-pane fade" id="program-{{ $program->id }}" role="tabpanel">
                             <div class="row g-4">
                                 @foreach($program->images as $image)
                                     <div class="col-xl-4 col-lg-4 col-md-6">
-                                        <a class="ilm-gallery-item popup-image" href="{{ $image->imageUrl() }}">
+                                        <a class="ilm-gallery-item" href="{{ $image->imageUrl() }}" data-lightbox="gallery-program-{{ $program->id }}" data-caption="{{ $image->caption }}">
                                             <img src="{{ $image->imageUrl() }}" alt="{{ $image->caption ?: $program->title }}" loading="lazy" decoding="async">
                                         </a>
                                         @if(!empty($image->caption))

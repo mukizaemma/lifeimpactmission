@@ -61,7 +61,7 @@ class SiteContentController extends Controller
                 $record->save();
             }
         } catch (InvalidArgumentException $e) {
-            return redirect()->back()->withInput()->with('error', $e->getMessage());
+            return redirect()->route('siteContent', ['tab' => $group])->withInput()->with('error', $e->getMessage());
         }
 
         SiteContent::flush();

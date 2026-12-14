@@ -4,7 +4,8 @@
         <div class="ilm-admin-head">
             <div>
                 <h1 class="ilm-admin-title">Image Gallery</h1>
-                <p class="ilm-admin-lead">Drag photos to change the order on the website. New uploads appear first.</p>
+                <p class="ilm-admin-lead">Drag photos to change the order on the website. New uploads appear first.
+                    Photos added to <a href="{{ route('blog.index') }}" wire:navigate>Updates</a> show here automatically — no need to upload them again.</p>
             </div>
             <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#galleryUploadModal">
                 <i class="fa fa-plus"></i> Upload Images
@@ -17,7 +18,7 @@
                 <div>
                     <strong><i class="fa fa-clone"></i> {{ $extraCopies }} duplicate {{ Str::plural('image', $extraCopies) }} found</strong>
                     in {{ $duplicateGroups->count() }} {{ Str::plural('group', $duplicateGroups->count()) }}. They are marked “Duplicate” below.
-                    Removing keeps the copy that is highest in the gallery.
+                    Removing keeps one copy of each photo (the one used by an update, if any). Update photos are only hidden from the gallery, never deleted from their update.
                 </div>
                 <form action="{{ route('removeGalleryDuplicates') }}" method="POST"
                       data-confirm="Remove {{ $extraCopies }} duplicate {{ Str::plural('image', $extraCopies) }}? The first copy of each photo is kept."
@@ -32,6 +33,12 @@
             <div class="card-header d-flex flex-wrap align-items-center gap-2">
                 <div class="ilm-gallery-filters" role="tablist">
                     <button type="button" class="btn btn-sm btn-dark" data-gallery-filter="all">All ({{ $images->count() }})</button>
+                    @php $postPhotoCount = $images->filter->isFromPost()->count(); @endphp
+                    @if($postPhotoCount)
+                        <button type="button" class="btn btn-sm btn-outline-dark" data-gallery-filter="posts">
+                            <i class="fa fa-newspaper"></i> From updates ({{ $postPhotoCount }})
+                        </button>
+                    @endif
                     @foreach($programs as $program)
                         <button type="button" class="btn btn-sm btn-outline-dark" data-gallery-filter="{{ $program->id }}">
                             {{ $program->title }} ({{ $images->where('program_id', $program->id)->count() }})
@@ -55,24 +62,34 @@
                 @else
                     <div class="ilm-gallery-grid" id="ilmGallerySortable" data-reorder-url="{{ route('reorderGallery') }}">
                         @foreach($images as $rs)
-                            <div class="ilm-gallery-tile" data-id="{{ $rs->id }}" data-program="{{ $rs->program_id }}">
+                            <div class="ilm-gallery-tile" data-id="{{ $rs->id }}" data-program="{{ $rs->program_id }}" data-source="{{ $rs->isFromPost() ? 'posts' : 'gallery' }}">
                                 <div class="ilm-gallery-tile__media">
                                     <span class="ilm-gallery-tile__handle" title="Drag to reorder"><i class="fa fa-grip-vertical"></i></span>
                                     @if(in_array($rs->id, $duplicateIds))
                                         <span class="badge bg-warning text-dark ilm-gallery-tile__badge">Duplicate</span>
                                     @endif
+                                    @if($rs->isFromPost())
+                                        <span class="badge bg-dark ilm-gallery-tile__source" title="From the update: {{ $rs->post->title ?? '' }}"><i class="fa fa-newspaper"></i> Update</span>
+                                    @endif
                                     <img src="{{ $rs->imageUrl() }}" alt="{{ $rs->caption }}" loading="lazy">
                                 </div>
                                 <div class="ilm-gallery-tile__body">
-                                    <div class="small fw-bold text-truncate">{{ $rs->program->title ?? 'No program' }}</div>
+                                    <div class="small fw-bold text-truncate">{{ $rs->program->title ?? ($rs->isFromPost() ? 'From an update' : 'No program') }}</div>
                                     <div class="small text-muted text-truncate">{{ $rs->caption ?: '—' }}</div>
                                 </div>
                                 <div class="ilm-gallery-tile__actions">
                                     <a href="{{ route('editGallery', $rs->id) }}" class="btn btn-sm btn-outline-primary" wire:navigate><i class="fa fa-pen"></i> Edit</a>
-                                    <a href="{{ route('destroyGallery', $rs->id) }}" class="btn btn-sm btn-outline-danger"
-                                       data-confirm="Delete this image from the gallery?" data-confirm-button="Yes, delete it">
-                                        <i class="fa fa-trash"></i>
-                                    </a>
+                                    @if($rs->isFromPost())
+                                        <a href="{{ route('destroyGallery', $rs->id) }}" class="btn btn-sm btn-outline-secondary" title="Hide from gallery"
+                                           data-confirm="Hide this photo from the gallery? It stays on its update." data-confirm-button="Yes, hide it">
+                                            <i class="fa fa-eye-slash"></i>
+                                        </a>
+                                    @else
+                                        <a href="{{ route('destroyGallery', $rs->id) }}" class="btn btn-sm btn-outline-danger" title="Delete"
+                                           data-confirm="Delete this image from the gallery?" data-confirm-button="Yes, delete it">
+                                            <i class="fa fa-trash"></i>
+                                        </a>
+                                    @endif
                                 </div>
                             </div>
                         @endforeach
@@ -93,8 +110,9 @@
                         <div class="modal-body">
                             <div class="mb-3">
                                 <label for="galleryImages" class="form-label">Images <small class="text-muted">(you can select several at once)</small></label>
-                                <input type="file" id="galleryImages" name="images[]" class="form-control" accept="image/*" multiple required>
-                                <small class="text-muted">Photos already in the gallery are skipped automatically.</small>
+                                <input type="file" id="galleryImages" name="images[]" class="form-control" accept="image/*" multiple required data-ilm-preview="#galleryUploadPreview">
+                                <small class="text-muted">Photos already in the gallery (including photos from updates) are skipped automatically.</small>
+                                <div id="galleryUploadPreview" class="ilm-upload-preview" aria-live="polite"></div>
                             </div>
                             <div class="row g-3">
                                 <div class="col-md-5">
@@ -114,7 +132,7 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
-                            <button type="submit" class="btn btn-primary"><i class="fa fa-upload"></i> Upload</button>
+                            <button type="submit" class="btn btn-primary" data-ilm-preview-submit><i class="fa fa-upload"></i> Upload</button>
                         </div>
                     </form>
                 </div>
@@ -170,7 +188,7 @@
                 b.classList.toggle('btn-outline-dark', b !== btn);
             });
             grid.querySelectorAll('.ilm-gallery-tile').forEach(function (tile) {
-                tile.hidden = value !== 'all' && tile.dataset.program !== value;
+                tile.hidden = value !== 'all' && (value === 'posts' ? tile.dataset.source !== 'posts' : tile.dataset.program !== value);
             });
             // Reordering is only allowed on the full list so positions stay consistent.
             if (sortable) sortable.option('disabled', value !== 'all');

@@ -13,7 +13,7 @@ class Gallery extends Component
     public function render()
     {
         return view('frontend.gallery', [
-            'gallery' => Image::with('program')->ordered()->get(),
+            'gallery' => Image::with(['program', 'post'])->ordered()->get(),
             'programs' => Program::forGallery()->with('images')->get(),
         ]);
     }

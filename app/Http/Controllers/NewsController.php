@@ -10,6 +10,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use App\Models\News;
 use App\Models\Blogimages;
+use App\Support\GallerySync;
 use InvalidArgumentException;
 
 class NewsController extends Controller
@@ -106,7 +107,9 @@ class NewsController extends Controller
             return redirect()->back()->withInput()->with('error', $e->getMessage());
         }
 
-        return redirect('blogs')->with('success', 'Blog post created successfully');
+        GallerySync::syncPost($blog);
+
+        return redirect('blogs')->with('success', 'Update published. Its photos also appear in the Image Gallery.');
 
     }
 
@@ -168,7 +171,9 @@ class NewsController extends Controller
         }
         $blog->save();
 
-        return redirect('blogs')->with('success', 'News post has been updated successfully');
+        GallerySync::syncPost($blog->fresh());
+
+        return redirect('blogs')->with('success', 'Update saved successfully');
     }
 
 
@@ -186,6 +191,7 @@ class NewsController extends Controller
             Storage::delete('public/images/galleries/'.$gallery->gallery);
         }
         $blog->Blogimages()->delete();
+        GallerySync::removePost($blog->id);
         $blog->delete();
 
         return back()
