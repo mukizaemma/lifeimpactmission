@@ -444,6 +444,13 @@ class HomeController extends Controller
         $data->tiktok = $request->input('tiktok');
         $data->instagram_post_url = $request->input('instagram_post_url');
         $data->testimony_reel_url = trim((string) $request->input('testimony_reel_url')) ?: null;
+        if (\Illuminate\Support\Facades\Schema::hasColumn('settings', 'whatsapp')) {
+            $whatsapp = trim((string) $request->input('whatsapp'));
+            if ($whatsapp !== '' && ! Setting::normalizeWhatsapp($whatsapp)) {
+                return redirect()->back()->withInput()->with('error', 'The WhatsApp number is not valid. Use a mobile number such as 0782 539 657 or +250 782 539 657.');
+            }
+            $data->whatsapp = $whatsapp ?: null;
+        }
         $data->youtube = $request->input('youtube');
         $data->linktree = $request->input('linktree');
         $data->phone2 = $request->input('phone2');

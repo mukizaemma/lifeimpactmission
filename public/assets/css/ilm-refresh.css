@@ -1119,3 +1119,233 @@ body.ilm-lightbox-open {
     margin-bottom: 60px;
   }
 }
+
+/* ---------- Contact: send a message ---------- */
+.ilm-kicker {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--ilm-copper, #b87030);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.ilm-contact-steps {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.ilm-contact-steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #4a3f36;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ilm-contact-steps li > span {
+  flex: 0 0 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: var(--ilm-copper, #b87030);
+  box-shadow: 0 4px 14px rgba(184, 112, 48, 0.15);
+}
+
+.ilm-contact-steps em {
+  font-style: normal;
+}
+
+.ilm-contact-steps .fa-whatsapp {
+  color: #25d366;
+  font-size: 18px;
+}
+
+.ilm-contact-form-section .ilm-contact-aside {
+  border-radius: 16px;
+  border: 1px solid #efe4d7;
+}
+
+.ilm-msg-card {
+  height: 100%;
+  background: #fff;
+  border-radius: 22px;
+  padding: clamp(22px, 4vw, 40px);
+  box-shadow: 0 24px 60px rgba(26, 20, 16, 0.09);
+  border-top: 4px solid var(--ilm-copper, #b87030);
+}
+
+.ilm-msg-card__head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.ilm-msg-card__head h3 {
+  margin: 0 0 2px;
+  font-size: clamp(20px, 2.4vw, 24px);
+}
+
+.ilm-msg-card__head p {
+  margin: 0;
+  color: #7a6d61;
+  font-size: 14px;
+}
+
+.ilm-msg-card__icon {
+  flex: 0 0 54px;
+  height: 54px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #b87030, #e3a857);
+  color: #fff;
+  font-size: 20px;
+}
+
+.ilm-field {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.ilm-field__label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a1410;
+}
+
+.ilm-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #faf6f1;
+  border: 1.5px solid #eadfd2;
+  border-radius: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.ilm-field__control > i {
+  position: absolute;
+  left: 16px;
+  color: #b9a998;
+  font-size: 15px;
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.ilm-field__control input,
+.ilm-field__control textarea {
+  width: 100%;
+  border: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 13px 16px 13px 44px;
+  font-size: 16px; /* 16px stops iOS from zooming in */
+  line-height: 1.5;
+  color: #1a1410;
+  height: auto !important;
+  margin: 0;
+}
+
+.ilm-field__control--area textarea {
+  padding-left: 16px;
+  min-height: 160px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.ilm-field__control input::placeholder,
+.ilm-field__control textarea::placeholder {
+  color: #a99a8b;
+}
+
+.ilm-field__control:focus-within {
+  background: #fff;
+  border-color: var(--ilm-copper, #b87030);
+  box-shadow: 0 0 0 4px rgba(184, 112, 48, 0.14);
+}
+
+.ilm-field__control:focus-within > i {
+  color: var(--ilm-copper, #b87030);
+}
+
+.ilm-field__control.is-invalid {
+  border-color: #d64545;
+  background: #fff7f7;
+}
+
+.ilm-field__error {
+  display: block;
+  margin-top: 6px;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ilm-field__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 13px;
+  color: #8a7c70;
+}
+
+.ilm-field__foot .ilm-field__error {
+  margin-top: 0;
+}
+
+.ilm-field__count {
+  white-space: nowrap;
+}
+
+.ilm-msg-form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
+  margin-top: 6px;
+}
+
+.ilm-msg-form__actions .tp-btn[disabled] {
+  opacity: 0.75;
+  cursor: wait;
+}
+
+.ilm-msg-form__note {
+  margin: 0;
+  flex: 1 1 220px;
+  color: #8a7c70;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ilm-msg-form__note i {
+  color: var(--ilm-copper, #b87030);
+  margin-right: 4px;
+}
+
+@media (max-width: 575.98px) {
+  .ilm-msg-form__actions .tp-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .ilm-msg-card {
+    border-radius: 18px;
+  }
+}

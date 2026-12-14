@@ -112,6 +112,17 @@
                                                     </div>
                                                     <div class="col-lg-12 col-sm-12 mt-3">
                                                         <div class="form-group">
+                                                            <label for="whatsapp">WhatsApp number for website messages <small class="text-muted">(contact-form messages open in WhatsApp addressed to this number; leave empty to use the main phone. Must be a mobile number, e.g. 0782 539 657.)</small></label>
+                                                            <input type="tel" class="form-control" id="whatsapp" name="whatsapp"
+                                                                placeholder="0782 539 657" value="{{ old('whatsapp', $data->whatsapp ?? '') }}">
+                                                            @php $waNow = \App\Models\Setting::whatsappNumber(); @endphp
+                                                            <small class="{{ $waNow ? 'text-success' : 'text-danger' }}">
+                                                                {{ $waNow ? 'Messages will go to WhatsApp +' . $waNow . '.' : 'No valid WhatsApp number yet: website messages are saved and emailed only.' }}
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-lg-12 col-sm-12 mt-3">
+                                                        <div class="form-group">
                                                             <label for="testimony_reel_url">Testimonies link <small class="text-muted">(the reel of young mothers sharing their testimonies — the "Testimonies" menu link opens it in a new tab)</small></label>
                                                             <input type="url" class="form-control" id="testimony_reel_url" name="testimony_reel_url"
                                                                 placeholder="https://www.instagram.com/reel/..." value="{{ $data->testimony_reel_url ?? '' }}">

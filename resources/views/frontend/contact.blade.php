@@ -44,12 +44,23 @@
         </div>
     </section>
 
-    <section class="ilm-contact-form-section">
+    @php $waNumber = \App\Models\Setting::whatsappNumber(); @endphp
+    <section class="ilm-contact-form-section" id="send-message">
         <div class="container">
-            <div class="row g-5 align-items-start">
-                <div class="col-lg-5 wow tpfadeLeft" data-wow-duration=".9s" data-wow-delay=".2s">
+            <div class="row g-4 g-lg-5 align-items-stretch">
+                <div class="col-lg-5">
+                    <span class="ilm-kicker">We read every message</span>
                     <h2 class="ilm-section-title">{{ cms('contact.form.title') }}</h2>
                     <p class="ilm-section-subtitle">{{ cms('contact.form.subtitle') }}</p>
+
+                    <ul class="ilm-contact-steps">
+                        <li><span><i class="fas fa-pen"></i></span> <em>Write your message here.</em></li>
+                        <li><span><i class="fas fa-envelope"></i></span> <em>It goes straight to our team's inbox.</em></li>
+                        @if($waNumber)
+                            <li><span><i class="fab fa-whatsapp"></i></span> <em>WhatsApp opens with your message ready — tap <strong>Send</strong> to reach us instantly.</em></li>
+                        @endif
+                    </ul>
+
                     <div class="ilm-contact-aside">
                         <p>{{ cms('contact.form.aside') }}</p>
                         <a class="tp-btn ilm-btn-orange ilm-btn-sm" href="{{ route('getInvolved') }}" wire:navigate>Get Involved</a>
@@ -58,33 +69,65 @@
                         @include('frontend.includes.social-links')
                     </div>
                 </div>
-                <div class="col-lg-7 wow tpfadeRight" data-wow-duration=".9s" data-wow-delay=".35s">
-                    <div class="ilm-contact-form-box">
-                        <form class="form" wire:submit="sendMessage">
-                            <div class="row">
-                                <div class="col-md-6 mb-30">
-                                    <div class="tp-contact-form__input-box">
-                                        <input type="text" placeholder="Your Name" wire:model="names" required>
-                                        @error('names') <span class="text-danger">{{ $message }}</span> @enderror
-                                    </div>
+
+                <div class="col-lg-7">
+                    <div class="ilm-msg-card">
+                        <div class="ilm-msg-card__head">
+                            <div class="ilm-msg-card__icon"><i class="fas fa-paper-plane"></i></div>
+                            <div>
+                                <h3>Send us a message</h3>
+                                <p>We usually reply within one or two working days.</p>
+                            </div>
+                        </div>
+
+                        <form class="ilm-msg-form" wire:submit="sendMessage" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="ilm-field" for="contact-name">
+                                        <span class="ilm-field__label">Your name</span>
+                                        <span class="ilm-field__control @error('names') is-invalid @enderror">
+                                            <i class="fas fa-user"></i>
+                                            <input id="contact-name" type="text" placeholder="e.g. Aline Uwase" wire:model="names"
+                                                   autocomplete="name" maxlength="255" required>
+                                        </span>
+                                        @error('names') <span class="ilm-field__error">{{ $message }}</span> @enderror
+                                    </label>
                                 </div>
-                                <div class="col-md-6 mb-30">
-                                    <div class="tp-contact-form__input-box">
-                                        <input type="email" placeholder="Your Email" wire:model="email" required>
-                                        @error('email') <span class="text-danger">{{ $message }}</span> @enderror
-                                    </div>
-                                </div>
-                                <div class="col-12 mb-30">
-                                    <div class="tp-contact-form__input-box">
-                                        <textarea placeholder="Your Message" wire:model="message" required></textarea>
-                                        @error('message') <span class="text-danger">{{ $message }}</span> @enderror
-                                    </div>
+                                <div class="col-md-6">
+                                    <label class="ilm-field" for="contact-email">
+                                        <span class="ilm-field__label">Email address</span>
+                                        <span class="ilm-field__control @error('email') is-invalid @enderror">
+                                            <i class="fas fa-envelope"></i>
+                                            <input id="contact-email" type="email" placeholder="you@example.com" wire:model="email"
+                                                   autocomplete="email" inputmode="email" maxlength="255" required>
+                                        </span>
+                                        @error('email') <span class="ilm-field__error">{{ $message }}</span> @enderror
+                                    </label>
                                 </div>
                                 <div class="col-12">
-                                    <button type="submit" class="tp-btn ilm-btn-orange" wire:loading.attr="disabled">
-                                        <span wire:loading.remove wire:target="sendMessage">Send Message</span>
-                                        <span wire:loading wire:target="sendMessage">Sending…</span>
+                                    <label class="ilm-field" for="contact-message">
+                                        <span class="ilm-field__label">Your message</span>
+                                        <span class="ilm-field__control ilm-field__control--area @error('message') is-invalid @enderror">
+                                            <textarea id="contact-message" rows="6" maxlength="3000" wire:model="message" required
+                                                      placeholder="How would you like to support or partner with us?"
+                                                      oninput="this.closest('.ilm-field').querySelector('[data-count]').textContent = this.value.length"></textarea>
+                                        </span>
+                                        <span class="ilm-field__foot">
+                                            @error('message') <span class="ilm-field__error">{{ $message }}</span> @else <span>At least 10 characters.</span> @enderror
+                                            <span class="ilm-field__count"><span data-count>{{ strlen($this->message) }}</span>/3000</span>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="col-12 ilm-msg-form__actions">
+                                    <button type="submit" class="tp-btn ilm-btn-orange" wire:loading.attr="disabled" wire:target="sendMessage">
+                                        <span wire:loading.remove wire:target="sendMessage"><i class="fas fa-paper-plane me-2"></i>Send Message</span>
+                                        <span wire:loading wire:target="sendMessage"><span class="spinner-border spinner-border-sm me-2"></span>Sending…</span>
                                     </button>
+                                    <p class="ilm-msg-form__note">
+                                        <i class="fas fa-lock"></i>
+                                        We only use your details to reply to you.
+                                        @if($waNumber) WhatsApp will open in a new tab after sending. @endif
+                                    </p>
                                 </div>
                             </div>
                         </form>
@@ -92,6 +135,39 @@
                 </div>
             </div>
         </div>
+
+        <script>
+            (function () {
+                // After a message is saved: open WhatsApp (new tab) with the message ready to send.
+                if (window.__ilmContactSent) return;
+                window.__ilmContactSent = true;
+                window.addEventListener('ilm-contact-sent', function (e) {
+                    var d = e.detail || {};
+                    var hello = d.name ? 'Thank you, ' + String(d.name).replace(/[<>&"]/g, '') + '!' : 'Thank you!';
+                    if (!d.whatsapp) {
+                        window.ilmAlert && ilmAlert('success', 'Your message has reached our team. We will get back to you soon.', hello);
+                        return;
+                    }
+                    var tab = window.open(d.whatsapp, '_blank');
+                    if (tab) {
+                        try { tab.opener = null; } catch (err) {}
+                        window.ilmAlert && ilmAlert('success', 'Your message has reached our team. WhatsApp opened in a new tab — tap <b>Send</b> there so we see it right away.', hello);
+                        return;
+                    }
+                    // The browser blocked the new tab: offer a button instead.
+                    if (window.Swal) {
+                        Swal.fire({
+                            icon: 'success', title: hello,
+                            html: 'Your message has reached our team. Send it on WhatsApp too so we see it right away.',
+                            showCancelButton: true, confirmButtonText: '<i class="fab fa-whatsapp"></i> Open WhatsApp',
+                            cancelButtonText: 'Close', confirmButtonColor: '#25D366'
+                        }).then(function (r) { if (r.isConfirmed) window.open(d.whatsapp, '_blank', 'noopener'); });
+                    } else {
+                        window.location.href = d.whatsapp;
+                    }
+                });
+            })();
+        </script>
     </section>
 
     <section class="ilm-mother-cta-band">
